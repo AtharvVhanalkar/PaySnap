@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Logo from '../components/Logo';
 import FluidHero from '../components/FluidHero';
+import ThreeCameraScene from '../components/ThreeCameraScene';
 import { Sparkles, AlertTriangle, X, Shield, Check, Plus, Trash2, ArrowRight, ArrowDown } from 'lucide-react';
 
 export default function LandingPage() {
