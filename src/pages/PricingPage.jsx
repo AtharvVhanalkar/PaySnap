@@ -33,20 +33,20 @@ export default function PricingPage() {
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-gray-900 mt-3 leading-tight">
             Stop chasing payments. <br />
-            <span className="text-rose-600">Protect every wedding shoot.</span>
+            <span className="text-teal-600">Protect every wedding shoot.</span>
           </h1>
           <p className="text-sm sm:text-base text-gray-600 mt-4 leading-relaxed">
             Zero commission on bookings. Payments settle directly into your bank account. Keep 100% of your agreed shoot price.
           </p>
 
           {/* Billing Cycle Switcher */}
-          <div className="mt-8 inline-flex items-center p-1.5 bg-white rounded-2xl border border-rose-200 shadow-xs">
+          <div className="mt-8 inline-flex items-center p-1.5 bg-white rounded-2xl border border-teal-200 shadow-xs">
             <button
               type="button"
               onClick={() => setBillingCycle('monthly')}
               className={`px-5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 billingCycle === 'monthly'
-                  ? 'bg-rose-600 text-white shadow-xs'
+                  ? 'bg-teal-600 text-white shadow-xs'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -57,13 +57,13 @@ export default function PricingPage() {
               onClick={() => setBillingCycle('yearly')}
               className={`px-5 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                 billingCycle === 'yearly'
-                  ? 'bg-rose-600 text-white shadow-xs'
+                  ? 'bg-teal-600 text-white shadow-xs'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               <span>Yearly Plan (₹999/yr)</span>
               <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black uppercase ${
-                billingCycle === 'yearly' ? 'bg-amber-300 text-amber-950' : 'bg-emerald-100 text-emerald-800'
+                billingCycle === 'yearly' ? 'bg-teal-700 text-amber-950' : 'bg-emerald-100 text-emerald-800'
               }`}>
                 Save 16%
               </span>
@@ -77,13 +77,13 @@ export default function PricingPage() {
           <div
             className={`bg-white rounded-3xl p-8 border-2 transition flex flex-col justify-between relative ${
               billingCycle === 'monthly'
-                ? 'border-rose-500 shadow-xl ring-2 ring-rose-200'
+                ? 'border-teal-500 shadow-xl ring-2 ring-teal-200'
                 : 'border-gray-200 shadow-sm opacity-90'
             }`}
           >
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-extrabold text-rose-600 uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-teal-600 uppercase tracking-wider">
                   Flexible Monthly
                 </span>
               </div>
@@ -144,19 +144,19 @@ export default function PricingPage() {
           <div
             className={`bg-white rounded-3xl p-8 border-2 transition flex flex-col justify-between relative overflow-hidden ${
               billingCycle === 'yearly'
-                ? 'border-amber-400 shadow-2xl ring-2 ring-amber-300'
+                ? 'border-amber-400 shadow-2xl ring-2 ring-teal-700'
                 : 'border-gray-200 shadow-sm'
             }`}
           >
             {/* Top Ribbon */}
-            <div className="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-amber-400 text-amber-950 font-black text-[11px] px-4 py-1 rounded-bl-2xl uppercase tracking-wider flex items-center gap-1 shadow-xs">
+            <div className="absolute top-0 right-0 bg-gradient-to-l from-teal-600 to-amber-400 text-amber-950 font-black text-[11px] px-4 py-1 rounded-bl-2xl uppercase tracking-wider flex items-center gap-1 shadow-xs">
               <Sparkles className="w-3.5 h-3.5" /> Best Value · Annual Studio Pass
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-extrabold text-amber-800 uppercase tracking-wider flex items-center gap-1">
-                  <Award className="w-3.5 h-3.5 text-amber-600" /> Annual Studio Pass
+                  <Award className="w-3.5 h-3.5 text-teal-700" /> Annual Studio Pass
                 </span>
               </div>
 
@@ -164,7 +164,7 @@ export default function PricingPage() {
               <p className="text-xs text-gray-500 mt-1">Full 12-month coverage for full-time wedding photographers</p>
 
               <div className="mt-6 flex items-baseline gap-2 pb-6 border-b border-gray-100">
-                <span className="text-5xl font-black text-rose-600">₹999</span>
+                <span className="text-5xl font-black text-teal-600">₹999</span>
                 <span className="text-gray-500 font-bold text-sm">/ year</span>
                 <span className="text-xs text-gray-400 line-through ml-2">₹1,188/yr</span>
               </div>
@@ -177,7 +177,7 @@ export default function PricingPage() {
               {/* Value Props */}
               <div className="space-y-3 pt-6 text-xs text-gray-700">
                 <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-amber-600 shrink-0 font-bold" />
+                  <Check className="w-4 h-4 text-teal-700 shrink-0 font-bold" />
                   <span><strong>Everything in Monthly, plus:</strong></span>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -213,9 +213,9 @@ export default function PricingPage() {
                 <button
                   type="button"
                   onClick={() => handleSubscribe('yearly')}
-                  className="w-full py-3.5 bg-gradient-to-r from-rose-600 via-rose-700 to-amber-700 hover:from-rose-700 hover:to-amber-800 text-white font-black text-sm rounded-2xl shadow-lg shadow-rose-900/20 transition cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3.5 bg-gradient-to-r from-teal-600 via-teal-700 to-amber-700 hover:from-teal-700 hover:to-amber-800 text-white font-black text-sm rounded-2xl shadow-lg shadow-stone-800/20 transition cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-300" />
+                  <Sparkles className="w-4 h-4 text-teal-700" />
                   <span>Start Yearly Plan (₹999/yr) →</span>
                 </button>
               )}
@@ -224,9 +224,9 @@ export default function PricingPage() {
         </div>
 
         {/* Business Model Clarification Note */}
-        <div className="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-2xs space-y-4">
+        <div className="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-2xs space-y-4">
           <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-            <Shield className="w-5 h-5 text-rose-600" /> How Payments & Settlements Work
+            <Shield className="w-5 h-5 text-teal-600" /> How Payments & Settlements Work
           </h2>
           <div className="grid sm:grid-cols-2 gap-4 text-xs text-gray-600 leading-relaxed">
             <div className="p-4 bg-gray-50 rounded-2xl">

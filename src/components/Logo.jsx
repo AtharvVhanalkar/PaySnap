@@ -17,14 +17,14 @@ export default function Logo({ size = 'md', className = '', showBadge = true, va
     <div className={`flex items-center gap-2.5 ${className}`}>
       {/* PaySnap Custom SVG Emblem */}
       <div
-        className={`${iconSizes[size] || iconSizes.md} rounded-xl bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-500 p-0.5 shadow-md shadow-rose-900/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200`}
+        className={`${iconSizes[size] || iconSizes.md} rounded-xl bg-gradient-to-tr from-teal-600 via-teal-500 to-teal-600 p-0.5 shadow-md shadow-stone-800/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200`}
       >
         <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center p-1.5">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-full text-rose-600"
+            className="w-full h-full text-teal-600"
           >
             {/* Camera Body */}
             <path
@@ -62,10 +62,10 @@ export default function Logo({ size = 'md', className = '', showBadge = true, va
       {variant === 'full' && (
         <div className="flex items-center">
           <span className={`font-black tracking-tight ${textSizes[size] || textSizes.md} text-gray-900`}>
-            Pay<span className="bg-gradient-to-r from-rose-600 via-rose-500 to-amber-600 bg-clip-text text-transparent">Snap</span>
+            Pay<span className="bg-gradient-to-r from-teal-600 via-teal-500 to-teal-700 bg-clip-text text-transparent">Snap</span>
           </span>
           {showBadge && (
-            <span className="hidden sm:inline-block ml-2 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+            <span className="hidden sm:inline-block ml-2 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-teal-700 border border-teal-200">
               Wedding Shield
             </span>
           )}

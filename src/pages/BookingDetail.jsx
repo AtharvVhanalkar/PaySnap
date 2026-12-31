@@ -33,7 +33,7 @@ export default function BookingDetail() {
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="text-center">
             <h2 className="text-xl font-bold text-gray-800">Booking not found</h2>
-            <Link to="/my-bookings" className="text-rose-600 underline text-sm mt-2 block">
+            <Link to="/my-bookings" className="text-teal-600 underline text-sm mt-2 block">
               Back to My Bookings
             </Link>
           </div>
@@ -82,14 +82,14 @@ export default function BookingDetail() {
       <main className="max-w-4xl mx-auto px-4 py-8 w-full flex-1 space-y-6">
         {/* Navigation Breadcrumb */}
         <div className="flex items-center gap-2 text-xs font-semibold text-gray-500">
-          <Link to="/my-bookings" className="hover:text-rose-600">My Bookings</Link>
+          <Link to="/my-bookings" className="hover:text-teal-600">My Bookings</Link>
           <span>/</span>
           <span className="text-gray-800">Booking #{booking.id}</span>
         </div>
 
         {/* Action Required Banner if overdue */}
         {isBookingOverdue && (
-          <div className="bg-gradient-to-r from-red-600 to-rose-600 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-red-600 to-teal-600 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                 <AlertCircle className="w-7 h-7 text-white" />
@@ -101,7 +101,7 @@ export default function BookingDetail() {
                   </span>
                   <h3 className="font-black text-base sm:text-lg">Milestone Payment Overdue</h3>
                 </div>
-                <p className="text-xs text-rose-100 mt-1 max-w-xl leading-relaxed">
+                <p className="text-xs text-stone-200 mt-1 max-w-xl leading-relaxed">
                   Your milestone payment date has passed without payment submission. Please complete the pending milestone to avoid delivery holds.
                 </p>
               </div>
@@ -110,7 +110,7 @@ export default function BookingDetail() {
               <button
                 type="button"
                 onClick={() => setPayModalPhase(phases.find(p => isPhaseOverdue(p)))}
-                className="px-5 py-2.5 bg-white text-rose-700 hover:bg-rose-50 text-xs font-black rounded-xl shadow-md transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto text-center"
+                className="px-5 py-2.5 bg-white text-teal-700 hover:bg-stone-100 text-xs font-black rounded-xl shadow-md transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto text-center"
               >
                 Pay Overdue Milestone →
               </button>
@@ -119,7 +119,7 @@ export default function BookingDetail() {
         )}
 
         {/* Booking Summary Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
           <div className="flex flex-col sm:flex-row justify-between items-start gap-4 pb-6 border-b border-gray-100">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -142,7 +142,7 @@ export default function BookingDetail() {
 
             <div className="text-left sm:text-right">
               <span className="text-[10px] uppercase font-bold text-gray-400 block tracking-wider">Locked Deal Price</span>
-              <span className="text-2xl font-black text-rose-600">{formatINR(booking.deal_price)}</span>
+              <span className="text-2xl font-black text-teal-600">{formatINR(booking.deal_price)}</span>
               <div className="text-xs text-gray-600 mt-0.5">
                 Paid: <strong className="text-emerald-600">{formatINR(totalPaid)}</strong> · Remaining: <strong>{formatINR(remainingBalance)}</strong>
               </div>
@@ -177,7 +177,7 @@ export default function BookingDetail() {
         </div>
 
         {/* Milestone Schedule Tracker */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs space-y-4">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-gray-900">Milestone Payment Schedule ({phases.length} Phases)</h2>
@@ -274,7 +274,7 @@ export default function BookingDetail() {
                         className={`px-4 py-2 rounded-xl text-xs font-bold shadow-xs transition cursor-pointer ${
                           isOverdue
                             ? 'bg-red-600 hover:bg-red-700 text-white'
-                            : 'bg-rose-600 hover:bg-rose-700 text-white'
+                            : 'bg-teal-600 hover:bg-teal-700 text-white'
                         }`}
                       >
                         {isOverdue ? 'Pay Overdue Milestone →' : 'Pay Milestone →'}
@@ -294,11 +294,11 @@ export default function BookingDetail() {
         </div>
 
         {/* Section 9: Photo Previews Section */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs space-y-4">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-gray-100">
             <div>
               <div className="flex items-center gap-2">
-                <Camera className="w-5 h-5 text-rose-600" />
+                <Camera className="w-5 h-5 text-teal-600" />
                 <h2 className="text-lg font-black text-gray-900">
                   Customer Event Gallery & Demo Previews
                 </h2>
@@ -356,7 +356,7 @@ export default function BookingDetail() {
 
         {/* Section 10: Cancellation & Refund Option */}
         {booking.status === 'active' && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <h3 className="text-sm font-bold text-gray-900">Need to cancel this booking?</h3>
               <p className="text-xs text-gray-500 mt-0.5">
@@ -391,10 +391,10 @@ export default function BookingDetail() {
               </button>
             </div>
 
-            <div className="p-4 bg-rose-50/70 rounded-2xl border border-rose-200 flex justify-between items-center">
+            <div className="p-4 bg-stone-100/70 rounded-2xl border border-teal-200 flex justify-between items-center">
               <div>
-                <span className="text-[10px] uppercase font-bold text-rose-800">Milestone Due</span>
-                <p className="text-xl font-black text-rose-950">{formatINR(payModalPhase.amount)}</p>
+                <span className="text-[10px] uppercase font-bold text-teal-800">Milestone Due</span>
+                <p className="text-xl font-black text-stone-900">{formatINR(payModalPhase.amount)}</p>
               </div>
               <span className="text-xs font-semibold text-gray-600">Due: {payModalPhase.due_date}</span>
             </div>
@@ -419,7 +419,7 @@ export default function BookingDetail() {
                 type="button"
                 disabled={isProcessingPayment}
                 onClick={handleSimulatePayment}
-                className="flex-1 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer"
+                className="flex-1 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer"
               >
                 {isProcessingPayment ? 'Validating Payment...' : 'Simulate Payment & Submit Proof'}
               </button>

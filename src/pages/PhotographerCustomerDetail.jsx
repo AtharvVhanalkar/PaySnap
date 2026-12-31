@@ -108,7 +108,7 @@ export default function PhotographerCustomerDetail() {
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="text-center">
             <h2 className="text-xl font-bold text-gray-800">Booking not found</h2>
-            <Link to="/photographer-dashboard" className="text-rose-600 underline text-sm mt-2 block">
+            <Link to="/photographer-dashboard" className="text-teal-600 underline text-sm mt-2 block">
               Back to dashboard
             </Link>
           </div>
@@ -301,7 +301,7 @@ export default function PhotographerCustomerDetail() {
       <main className="max-w-5xl mx-auto px-4 py-8 w-full flex-1 space-y-8">
         {/* Navigation Breadcrumb */}
         <div className="flex items-center gap-2 text-xs font-semibold text-gray-500">
-          <Link to="/photographer-dashboard" className="hover:text-rose-600">
+          <Link to="/photographer-dashboard" className="hover:text-teal-600">
             Photographer Dashboard
           </Link>
           <span>/</span>
@@ -323,14 +323,14 @@ export default function PhotographerCustomerDetail() {
 
         {/* PENDING APPROVAL BANNER: When customer just paid 5000 booking fee */}
         {isPendingApproval && (
-          <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-rose-600 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-teal-600 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                 <Sparkles className="w-8 h-8 text-amber-200" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="bg-amber-300 text-amber-950 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider shadow-2xs">
+                  <span className="bg-teal-700 text-amber-950 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider shadow-2xs">
                     New Booking Request
                   </span>
                   <h2 className="text-xl font-black">₹5,000 Booking Fee Paid</h2>
@@ -362,7 +362,7 @@ export default function PhotographerCustomerDetail() {
 
         {/* Action Required Banner for Overdue Payment */}
         {isBookingOverdue && !isPendingApproval && (
-          <div className="bg-gradient-to-r from-red-600 via-rose-600 to-rose-700 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-red-600 via-teal-600 to-teal-700 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                 <AlertCircle className="w-7 h-7 text-white" />
@@ -374,7 +374,7 @@ export default function PhotographerCustomerDetail() {
                   </span>
                   <h3 className="font-black text-lg">Milestone Payment Overdue</h3>
                 </div>
-                <p className="text-xs text-rose-100 mt-1 max-w-xl leading-relaxed">
+                <p className="text-xs text-stone-200 mt-1 max-w-xl leading-relaxed">
                   The payment due date has passed without payment or screenshot proof. Notify {customer?.name || 'the client'} to submit payment proof.
                 </p>
               </div>
@@ -385,7 +385,7 @@ export default function PhotographerCustomerDetail() {
                 setReminderSent(true);
                 setTimeout(() => setReminderSent(false), 4000);
               }}
-              className="px-5 py-2.5 bg-white text-rose-700 hover:bg-rose-50 text-xs font-black rounded-xl shadow-md transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto text-center"
+              className="px-5 py-2.5 bg-white text-teal-700 hover:bg-stone-100 text-xs font-black rounded-xl shadow-md transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto text-center"
             >
               Send Payment Reminder
             </button>
@@ -393,10 +393,10 @@ export default function PhotographerCustomerDetail() {
         )}
 
         {/* Customer Information Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
           <div className="flex flex-col sm:flex-row justify-between items-start gap-4 pb-6 border-b border-gray-100">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-500 to-rose-400 text-white font-black text-xl flex items-center justify-center shadow-xs">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-teal-500 to-teal-400 text-white font-black text-xl flex items-center justify-center shadow-xs">
                 {customer?.name ? customer.name.charAt(0) : 'C'}
               </div>
               <div>
@@ -425,7 +425,7 @@ export default function PhotographerCustomerDetail() {
               <span className="text-[10px] uppercase font-bold text-gray-400 block tracking-wider">
                 Locked Deal Price
               </span>
-              <span className="text-2xl font-black text-rose-600">{formatINR(dealPrice)}</span>
+              <span className="text-2xl font-black text-teal-600">{formatINR(dealPrice)}</span>
               <div className="text-xs text-gray-600 mt-0.5">
                 Paid: <strong className="text-emerald-600">{formatINR(totalPaid)}</strong> · Remaining:{' '}
                 <strong>{formatINR(remainingBalance)}</strong>
@@ -452,18 +452,18 @@ export default function PhotographerCustomerDetail() {
         {/* =========================================================================
             MILESTONE SCHEDULE CUSTOMIZER (MOVED FROM CUSTOMER TO PHOTOGRAPHER PROFILE)
            ========================================================================= */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs space-y-6">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-600">
+                <span className="text-xs font-bold uppercase tracking-wider text-teal-600">
                   Photographer Milestone Manager
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 mt-1">
                   Customize Milestone Schedule ({phasesList.length} Phases)
                 </h2>
                 <p className="text-xs text-gray-500 mt-0.5">
-                  The total package price is locked at <strong className="text-rose-600">{formatINR(dealPrice)}</strong>. Customize the number of phases, due dates, and amount for each phase.
+                  The total package price is locked at <strong className="text-teal-600">{formatINR(dealPrice)}</strong>. Customize the number of phases, due dates, and amount for each phase.
                 </p>
               </div>
 
@@ -471,14 +471,14 @@ export default function PhotographerCustomerDetail() {
                 <button
                   type="button"
                   onClick={handleAddPhase}
-                  className="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-teal-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Phase
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveSchedule}
-                  className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2 bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                 >
                   <Check className="w-4 h-4" /> Save Schedule
                 </button>
@@ -489,7 +489,7 @@ export default function PhotographerCustomerDetail() {
           {/* Quick Presets for Phase Count */}
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-200">
             <span className="text-xs font-extrabold text-gray-700 flex items-center gap-1.5">
-              <Sliders className="w-4 h-4 text-rose-600" />
+              <Sliders className="w-4 h-4 text-teal-600" />
               Quick Milestone Presets:
             </span>
             <div className="flex items-center gap-2 flex-wrap">
@@ -498,7 +498,7 @@ export default function PhotographerCustomerDetail() {
                 onClick={() => applyPresetPhases(2)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   phasesList.length === 2
-                    ? 'bg-rose-600 text-white shadow-xs'
+                    ? 'bg-teal-600 text-white shadow-xs'
                     : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-100'
                 }`}
               >
@@ -509,7 +509,7 @@ export default function PhotographerCustomerDetail() {
                 onClick={() => applyPresetPhases(3)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   phasesList.length === 3
-                    ? 'bg-rose-600 text-white shadow-xs'
+                    ? 'bg-teal-600 text-white shadow-xs'
                     : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-100'
                 }`}
               >
@@ -520,7 +520,7 @@ export default function PhotographerCustomerDetail() {
                 onClick={() => applyPresetPhases(4)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   phasesList.length === 4
-                    ? 'bg-rose-600 text-white shadow-xs'
+                    ? 'bg-teal-600 text-white shadow-xs'
                     : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-100'
                 }`}
               >
@@ -530,14 +530,14 @@ export default function PhotographerCustomerDetail() {
           </div>
 
           {/* Locked Deal Summary Banner */}
-          <div className="p-4 bg-rose-50/80 rounded-2xl border border-rose-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="p-4 bg-stone-100/80 rounded-2xl border border-teal-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <span className="text-xs font-bold uppercase text-rose-800 tracking-wider">
+              <span className="text-xs font-bold uppercase text-teal-800 tracking-wider">
                 Locked Deal Price
               </span>
-              <p className="text-2xl font-black text-rose-950">{formatINR(dealPrice)}</p>
+              <p className="text-2xl font-black text-stone-900">{formatINR(dealPrice)}</p>
             </div>
-            <div className="text-left sm:text-right text-xs text-rose-900 font-medium">
+            <div className="text-left sm:text-right text-xs text-stone-800 font-medium">
               <span className="font-extrabold text-sm block">Wedding Photography Deal</span>
               <span>Event: {booking.event_date} · {booking.venue}</span>
             </div>
@@ -548,7 +548,7 @@ export default function PhotographerCustomerDetail() {
             className={`p-3.5 rounded-2xl border text-xs flex items-center justify-between font-bold ${
               phaseDifference === 0
                 ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                : 'bg-amber-50 border-amber-300 text-amber-900'
+                : 'bg-amber-50 border-teal-700 text-amber-900'
             }`}
           >
             <span>
@@ -583,7 +583,7 @@ export default function PhotographerCustomerDetail() {
                     isApproved
                       ? 'border-emerald-200 bg-emerald-50/30'
                       : isSubmitted
-                      ? 'border-amber-300 bg-amber-50/40'
+                      ? 'border-teal-700 bg-amber-50/40'
                       : isOverdue
                       ? 'border-red-300 bg-red-50/30'
                       : 'border-gray-200 bg-white'
@@ -591,7 +591,7 @@ export default function PhotographerCustomerDetail() {
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 text-xs font-black flex items-center justify-center">
+                      <span className="w-6 h-6 rounded-lg bg-stone-200 text-teal-700 text-xs font-black flex items-center justify-center">
                         {idx + 1}
                       </span>
                       <span className="text-xs font-extrabold text-gray-800 uppercase tracking-wider">
@@ -651,7 +651,7 @@ export default function PhotographerCustomerDetail() {
                         type="text"
                         value={p.name}
                         onChange={(e) => handleUpdatePhase(idx, 'name', e.target.value)}
-                        className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-gray-300 focus:outline-hidden focus:border-rose-500"
+                        className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-gray-300 focus:outline-hidden focus:border-teal-500"
                         placeholder="e.g. Phase 2: Pre-Event Payment"
                       />
                     </div>
@@ -665,7 +665,7 @@ export default function PhotographerCustomerDetail() {
                         min="0"
                         value={p.amount}
                         onChange={(e) => handleUpdatePhase(idx, 'amount', e.target.value)}
-                        className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-gray-300 focus:outline-hidden focus:border-rose-500"
+                        className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-gray-300 focus:outline-hidden focus:border-teal-500"
                       />
                     </div>
 
@@ -677,7 +677,7 @@ export default function PhotographerCustomerDetail() {
                         type="date"
                         value={p.due_date}
                         onChange={(e) => handleUpdatePhase(idx, 'due_date', e.target.value)}
-                        className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-gray-300 focus:outline-hidden focus:border-rose-500"
+                        className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-gray-300 focus:outline-hidden focus:border-teal-500"
                       />
                     </div>
                   </div>
@@ -693,14 +693,14 @@ export default function PhotographerCustomerDetail() {
               onClick={handleAddPhase}
               className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
             >
-              <Plus className="w-4 h-4 text-rose-600" />
+              <Plus className="w-4 h-4 text-teal-600" />
               Add Another Phase
             </button>
 
             <button
               type="button"
               onClick={handleSaveSchedule}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Check className="w-4 h-4" />
               Save & Lock Milestone Schedule
@@ -709,7 +709,7 @@ export default function PhotographerCustomerDetail() {
         </div>
 
         {/* Section: Upload & Photo Release Controls */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs space-y-6">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <h2 className="text-lg font-black text-gray-900">
@@ -723,7 +723,7 @@ export default function PhotographerCustomerDetail() {
             <button
               type="button"
               onClick={handleMockUpload}
-              className="px-4 py-2 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
             >
               <Cloud className="w-4 h-4" />
               Upload Photos (+150 Raw)

@@ -34,8 +34,8 @@ export default function CustomerSupport() {
       <main className="max-w-6xl mx-auto px-4 py-8 w-full flex-1 space-y-8">
         {/* Header */}
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-black uppercase tracking-wider mb-2">
-            <HelpCircle className="w-3.5 h-3.5 text-rose-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-200 text-teal-800 text-xs font-black uppercase tracking-wider mb-2">
+            <HelpCircle className="w-3.5 h-3.5 text-teal-600" />
             <span>Developer Support & FAQ Hub</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black text-gray-900">
@@ -48,8 +48,8 @@ export default function CustomerSupport() {
 
         {/* 3 Pillar Guarantee Cards */}
         <div className="grid sm:grid-cols-3 gap-4">
-          <div className="bg-white rounded-3xl p-5 border border-rose-100 shadow-2xs">
-            <div className="p-2.5 bg-rose-50 text-rose-600 rounded-xl w-fit mb-3">
+          <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs">
+            <div className="p-2.5 bg-stone-100 text-teal-600 rounded-xl w-fit mb-3">
               <Lock className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-sm text-gray-900">Locked Price Shield</h3>
@@ -57,8 +57,8 @@ export default function CustomerSupport() {
               Agreed shoot fees cannot be changed without mutual consent on the platform.
             </p>
           </div>
-          <div className="bg-white rounded-3xl p-5 border border-rose-100 shadow-2xs">
-            <div className="p-2.5 bg-rose-50 text-rose-600 rounded-xl w-fit mb-3">
+          <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs">
+            <div className="p-2.5 bg-stone-100 text-teal-600 rounded-xl w-fit mb-3">
               <Camera className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-sm text-gray-900">Photo Preview Quality</h3>
@@ -66,8 +66,8 @@ export default function CustomerSupport() {
               Inspect 10 sample watermarked previews before authorizing the final phase payment.
             </p>
           </div>
-          <div className="bg-white rounded-3xl p-5 border border-rose-100 shadow-2xs">
-            <div className="p-2.5 bg-rose-50 text-rose-600 rounded-xl w-fit mb-3">
+          <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs">
+            <div className="p-2.5 bg-stone-100 text-teal-600 rounded-xl w-fit mb-3">
               <Shield className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-sm text-gray-900">Transparent Refunds</h3>
@@ -80,10 +80,10 @@ export default function CustomerSupport() {
         {/* Two-Section Layout: Help & Developer Feedback Form NEXT TO FAQs Section */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* SECTION 1: Help & Send Feedback/Issue to Developer Team */}
-          <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs space-y-6">
+          <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
             <div className="border-b border-gray-100 pb-4">
               <div className="flex items-center gap-2">
-                <span className="p-2 bg-rose-100 text-rose-700 rounded-xl">
+                <span className="p-2 bg-stone-200 text-teal-700 rounded-xl">
                   <Code className="w-4 h-4" />
                 </span>
                 <div>
@@ -131,7 +131,7 @@ export default function CustomerSupport() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
                     />
                   </div>
                   <div>
@@ -143,7 +143,7 @@ export default function CustomerSupport() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
+                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
                     />
                   </div>
                 </div>
@@ -155,7 +155,7 @@ export default function CustomerSupport() {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold bg-white focus:outline-hidden focus:border-rose-500"
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold bg-white focus:outline-hidden focus:border-teal-500"
                   >
                     <option value="Bug / Technical Issue">Technical Glitch / Bug Report</option>
                     <option value="Payment / Gateway Issue">Payment Gateway or Proof Issue</option>
@@ -175,7 +175,7 @@ export default function CustomerSupport() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Describe what happened, error details, or your feedback for our engineering team..."
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-medium focus:outline-hidden focus:border-rose-500"
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-medium focus:outline-hidden focus:border-teal-500"
                   ></textarea>
                 </div>
 
@@ -185,7 +185,7 @@ export default function CustomerSupport() {
                   </span>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md shadow-rose-900/20 cursor-pointer flex items-center gap-1.5"
+                    className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md shadow-stone-800/20 cursor-pointer flex items-center gap-1.5"
                   >
                     <Send className="w-3.5 h-3.5" /> Send to Developer Team
                   </button>
@@ -206,7 +206,7 @@ export default function CustomerSupport() {
           </div>
 
           {/* SECTION 2: FAQ Section Inside Different Section Next to Help */}
-          <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs space-y-4">
+          <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-4">
             <div className="border-b border-gray-100 pb-4">
               <div className="flex items-center gap-2">
                 <span className="p-2 bg-amber-100 text-amber-800 rounded-xl">
@@ -232,10 +232,10 @@ export default function CustomerSupport() {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                    className="w-full text-left p-3.5 flex items-center justify-between font-bold text-xs sm:text-sm text-gray-800 hover:text-rose-600 cursor-pointer"
+                    className="w-full text-left p-3.5 flex items-center justify-between font-bold text-xs sm:text-sm text-gray-800 hover:text-teal-600 cursor-pointer"
                   >
                     <span className="pr-2">{faq.q}</span>
-                    <span className="text-rose-600 font-extrabold text-base shrink-0">
+                    <span className="text-teal-600 font-extrabold text-base shrink-0">
                       {openFaq === idx ? '−' : '+'}
                     </span>
                   </button>
