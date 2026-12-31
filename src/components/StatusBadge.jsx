@@ -8,10 +8,10 @@ export default function StatusBadge({ status, className = '' }) {
     completed: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     submitted: 'bg-amber-100 text-amber-800 border-amber-200',
     pending: 'bg-gray-100 text-gray-700 border-gray-200',
-    overdue: 'bg-red-200 text-red-800 border-red-300 font-bold',
+    overdue: 'bg-red-100 text-red-800 border-red-300 font-bold',
     action_required: 'bg-red-50 text-red-700 border-red-300 font-extrabold ring-1 ring-red-200',
-    cancelled: 'bg-red-200 text-red-700 border-red-200',
-    rejected: 'bg-red-200 text-red-700 border-red-200',
+    cancelled: 'bg-red-100 text-red-700 border-red-200',
+    rejected: 'bg-red-100 text-red-700 border-red-200',
     active: 'bg-blue-50 text-blue-700 border-blue-200',
     pending_approval: 'bg-purple-100 text-purple-800 border-purple-200 font-bold',
   };

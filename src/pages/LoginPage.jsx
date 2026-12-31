@@ -112,7 +112,7 @@ export default function LoginPage() {
       <Navbar />
 
       <div className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-lg bg-white rounded-3xl shadow-sm border border-stone-200 p-6 sm:p-8">
+        <div className="w-full max-w-lg bg-white rounded-3xl shadow-sm border border-rose-100 p-6 sm:p-8">
           {/* Header */}
           <div className="text-center mb-6 flex flex-col items-center">
             <Logo size="lg" showBadge={false} className="mb-2" />
@@ -154,7 +154,7 @@ export default function LoginPage() {
                       value={clientSignInForm.emailOrPhone}
                       onChange={(e) => setClientSignInForm({ ...clientSignInForm, emailOrPhone: e.target.value })}
                       placeholder="priya.mehta@email.com or 9876543210"
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-xs font-semibold"
                     />
                   </div>
 
@@ -166,7 +166,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setForgotPasswordOpen(true)}
-                        className="text-xs text-teal-600 hover:underline cursor-pointer"
+                        className="text-xs text-rose-600 hover:underline cursor-pointer"
                       >
                         Forgot password?
                       </button>
@@ -177,13 +177,13 @@ export default function LoginPage() {
                       value={clientSignInForm.password}
                       onChange={(e) => setClientSignInForm({ ...clientSignInForm, password: e.target.value })}
                       placeholder="••••••••"
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-xs font-semibold"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md shadow-rose-900/20 transition cursor-pointer"
                   >
                     Sign In as Client
                   </button>
@@ -196,7 +196,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => setClientMode('create')}
-                      className="w-full py-2.5 px-4 rounded-xl border-2 border-teal-200 text-teal-600 hover:bg-stone-100 font-bold text-xs transition cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl border-2 border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-xs transition cursor-pointer"
                     >
                       Create Account (Full Name, Phone/Email & OTP) →
                     </button>
@@ -205,7 +205,7 @@ export default function LoginPage() {
               ) : (
                 /* 2. Create Account Option (Full Name, Phone or Email, OTP) */
                 <form onSubmit={handleClientCreateAccount} className="space-y-4">
-                  <div className="p-3 bg-stone-100/70 border border-teal-200 rounded-2xl text-xs text-stone-800">
+                  <div className="p-3 bg-rose-50/70 border border-rose-200 rounded-2xl text-xs text-rose-900">
                     <span className="font-bold block">Quick Verification Registration</span>
                     Sign up with your phone number or email and verify via instant OTP.
                   </div>
@@ -221,7 +221,7 @@ export default function LoginPage() {
                       value={clientCreateForm.fullName}
                       onChange={(e) => setClientCreateForm({ ...clientCreateForm, fullName: e.target.value })}
                       placeholder="e.g. Priya Mehta"
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-xs font-semibold"
                     />
                   </div>
 
@@ -237,7 +237,7 @@ export default function LoginPage() {
                         value={clientCreateForm.phoneOrEmail}
                         onChange={(e) => setClientCreateForm({ ...clientCreateForm, phoneOrEmail: e.target.value })}
                         placeholder="9988776655 or priya@email.com"
-                        className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                        className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-xs font-semibold"
                       />
                       <button
                         type="button"
@@ -271,14 +271,14 @@ export default function LoginPage() {
                       value={clientCreateForm.otp}
                       onChange={(e) => setClientCreateForm({ ...clientCreateForm, otp: e.target.value })}
                       placeholder="e.g. 4291"
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-sm font-mono tracking-widest text-center font-bold"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-sm font-mono tracking-widest text-center font-bold"
                     />
                   </div>
 
                   {/* Create Account Action Button */}
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md shadow-rose-900/20 transition cursor-pointer"
                   >
                     Create Account & Proceed
                   </button>
@@ -290,7 +290,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setClientMode('signin')}
-                        className="font-bold text-teal-600 hover:text-teal-700 underline cursor-pointer"
+                        className="font-bold text-rose-600 hover:text-rose-700 underline cursor-pointer"
                       >
                         Sign In as Client
                       </button>
@@ -319,7 +319,7 @@ export default function LoginPage() {
                       value={photoSignInForm.emailOrPhone}
                       onChange={(e) => setPhotoSignInForm({ ...photoSignInForm, emailOrPhone: e.target.value })}
                       placeholder="rahul@capturedmoments.in or 9876543210"
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-xs font-semibold"
                     />
                   </div>
 
@@ -331,7 +331,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setForgotPasswordOpen(true)}
-                        className="text-xs text-teal-600 hover:underline cursor-pointer"
+                        className="text-xs text-rose-600 hover:underline cursor-pointer"
                       >
                         Forgot password?
                       </button>
@@ -342,13 +342,13 @@ export default function LoginPage() {
                       value={photoSignInForm.password}
                       onChange={(e) => setPhotoSignInForm({ ...photoSignInForm, password: e.target.value })}
                       placeholder="••••••••"
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-xs font-semibold"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md shadow-rose-900/20 transition cursor-pointer"
                   >
                     Sign In to Studio Dashboard
                   </button>
@@ -361,9 +361,9 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => setStudioMode('create')}
-                      className="w-full py-2.5 px-4 rounded-xl border-2 border-teal-700 bg-amber-50/60 hover:bg-amber-100/60 text-amber-900 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-full py-2.5 px-4 rounded-xl border-2 border-amber-300 bg-amber-50/60 hover:bg-amber-100/60 text-amber-900 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-teal-700" />
+                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                       <span>Join as Studio (New Photographer Registration) →</span>
                     </button>
                   </div>
@@ -387,7 +387,7 @@ export default function LoginPage() {
                         value={photoCreateForm.shopName}
                         onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, shopName: e.target.value })}
                         placeholder="Captured Moments"
-                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                       />
                     </div>
                     <div>
@@ -400,7 +400,7 @@ export default function LoginPage() {
                         value={photoCreateForm.ownerName}
                         onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, ownerName: e.target.value })}
                         placeholder="Rahul Sharma"
-                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                       />
                     </div>
                   </div>
@@ -415,7 +415,7 @@ export default function LoginPage() {
                       value={photoCreateForm.mapsLink}
                       onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, mapsLink: e.target.value })}
                       placeholder="https://maps.google.com/?q=Koregaon+Park,Pune"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                     />
                   </div>
 
@@ -430,7 +430,7 @@ export default function LoginPage() {
                         value={photoCreateForm.avgPrice}
                         onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, avgPrice: e.target.value })}
                         placeholder="25000"
-                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                       />
                     </div>
                     <div>
@@ -443,7 +443,7 @@ export default function LoginPage() {
                         value={photoCreateForm.phone}
                         onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, phone: e.target.value })}
                         placeholder="9876543210"
-                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                       />
                     </div>
                   </div>
@@ -458,7 +458,7 @@ export default function LoginPage() {
                       value={photoCreateForm.email}
                       onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, email: e.target.value })}
                       placeholder="rahul@capturedmoments.in"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                     />
                   </div>
 
@@ -472,13 +472,13 @@ export default function LoginPage() {
                       value={photoCreateForm.password}
                       onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, password: e.target.value })}
                       placeholder="••••••••"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-amber-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-bold text-sm shadow-md shadow-rose-900/20 transition cursor-pointer"
                   >
                     Register Studio Profile & Start
                   </button>
@@ -490,7 +490,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setStudioMode('signin')}
-                        className="font-bold text-teal-600 hover:text-teal-700 underline cursor-pointer"
+                        className="font-bold text-rose-600 hover:text-rose-700 underline cursor-pointer"
                       >
                         Studio Sign In
                       </button>
@@ -511,9 +511,9 @@ export default function LoginPage() {
                   setClientMode('signin');
                   setSearchParams({});
                 }}
-                className="text-xs text-gray-500 hover:text-teal-600 font-medium cursor-pointer"
+                className="text-xs text-gray-500 hover:text-rose-600 font-medium cursor-pointer"
               >
-                Looking for wedding photography? <strong className="text-teal-600">Switch to Client Sign In →</strong>
+                Looking for wedding photography? <strong className="text-rose-600">Switch to Client Sign In →</strong>
               </button>
             ) : (
               <button
@@ -523,9 +523,9 @@ export default function LoginPage() {
                   setStudioMode('signin');
                   setSearchParams({ tab: 'photographer' });
                 }}
-                className="text-xs text-gray-500 hover:text-teal-600 font-medium cursor-pointer"
+                className="text-xs text-gray-500 hover:text-rose-600 font-medium cursor-pointer"
               >
-                Are you a professional photographer? <strong className="text-teal-600">Switch to Studio Portal →</strong>
+                Are you a professional photographer? <strong className="text-rose-600">Switch to Studio Portal →</strong>
               </button>
             )}
           </div>
@@ -553,12 +553,12 @@ export default function LoginPage() {
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500"
                 />
                 <button
                   type="button"
                   onClick={() => setForgotSuccess(true)}
-                  className="w-full py-2 bg-teal-600 text-white rounded-xl text-xs font-bold hover:bg-teal-700 cursor-pointer"
+                  className="w-full py-2 bg-rose-600 text-white rounded-xl text-xs font-bold hover:bg-rose-700 cursor-pointer"
                 >
                   Send Reset Link
                 </button>

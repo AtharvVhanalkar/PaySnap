@@ -70,7 +70,7 @@ export default function CustomerDashboard() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2">
-              <MapPin className="w-6 h-6 text-teal-600" />
+              <MapPin className="w-6 h-6 text-rose-600" />
               <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
                 Wedding Photographers in Pune
               </h1>
@@ -83,20 +83,20 @@ export default function CustomerDashboard() {
           {/* Map View Toggle Button */}
           <button
             onClick={() => setShowMap(!showMap)}
-            className="self-start sm:self-auto flex items-center gap-2 px-4 py-2.5 rounded-xl border border-teal-200 bg-white hover:bg-stone-100 text-teal-700 text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer"
+            className="self-start sm:self-auto flex items-center gap-2 px-4 py-2.5 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-700 text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer"
           >
             <span className="flex items-center gap-1.5">
               {showMap ? <Grid className="w-4 h-4" /> : <Map className="w-4 h-4" />}
               {showMap ? 'Show Grid' : 'Map View'}
             </span>
-            <span className="bg-stone-200 text-teal-800 text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">
+            <span className="bg-rose-100 text-rose-800 text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">
               {showMap ? 'Hide Map' : 'Pune Pins'}
             </span>
           </button>
         </div>
 
         {/* Search & Filter Panel */}
-        <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs mb-8">
+        <div className="bg-white rounded-3xl p-5 border border-rose-100 shadow-xs mb-8">
           {/* Search bar input */}
           <div className="relative mb-4">
             <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
@@ -107,7 +107,7 @@ export default function CustomerDashboard() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by studio name, photographer name, or area (e.g. Koregaon Park, Baner)..."
-              className="w-full pl-10 pr-4 py-3 rounded-2xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-sm bg-[#fdf8f3]/60 focus:bg-white transition"
+              className="w-full pl-10 pr-4 py-3 rounded-2xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-sm bg-[#fdf8f3]/60 focus:bg-white transition"
             />
           </div>
 
@@ -119,7 +119,7 @@ export default function CustomerDashboard() {
               <select
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-teal-500"
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-rose-500"
               >
                 <option value="">Any Budget</option>
                 <option value="20000">Up to ₹20,000</option>
@@ -135,7 +135,7 @@ export default function CustomerDashboard() {
               <select
                 value={maxDistance}
                 onChange={(e) => setMaxDistance(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-teal-500"
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-rose-500"
               >
                 <option value="all">Any Distance</option>
                 <option value="3">Within 3 km</option>
@@ -150,7 +150,7 @@ export default function CustomerDashboard() {
               <select
                 value={minRating}
                 onChange={(e) => setMinRating(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-teal-500"
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-rose-500"
               >
                 <option value="all">Any Rating</option>
                 <option value="4.5">4.5 & above</option>
@@ -164,7 +164,7 @@ export default function CustomerDashboard() {
               <select
                 value={selectedStyle}
                 onChange={(e) => setSelectedStyle(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-teal-500"
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-rose-500"
               >
                 <option value="all">All Styles</option>
                 {allStyles.map((s) => (
@@ -180,7 +180,7 @@ export default function CustomerDashboard() {
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-teal-500 text-xs"
+                className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-medium focus:outline-hidden focus:border-rose-500 text-xs"
               />
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function CustomerDashboard() {
                   onClick={() => setSelectedStyle(style === 'All' ? 'all' : style)}
                   className={`px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
                     (selectedStyle === 'all' && style === 'All') || selectedStyle === style
-                      ? 'bg-teal-600 text-white shadow-2xs'
+                      ? 'bg-rose-600 text-white shadow-2xs'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
@@ -207,7 +207,7 @@ export default function CustomerDashboard() {
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
-                className="text-xs text-teal-600 font-bold hover:underline cursor-pointer flex items-center gap-1"
+                className="text-xs text-rose-600 font-bold hover:underline cursor-pointer flex items-center gap-1"
               >
                 <X className="w-3.5 h-3.5" /> Clear all filters
               </button>
@@ -217,15 +217,15 @@ export default function CustomerDashboard() {
 
         {/* Map View Section (when toggled) */}
         {showMap && (
-          <div className="mb-8 bg-white rounded-3xl p-5 border border-teal-200 shadow-sm animate-in fade-in duration-200">
+          <div className="mb-8 bg-white rounded-3xl p-5 border border-rose-200 shadow-sm animate-in fade-in duration-200">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-teal-600" /> Studio Locations in Pune, Maharashtra
+                <MapPin className="w-4 h-4 text-rose-600" /> Studio Locations in Pune, Maharashtra
               </h3>
               <span className="text-xs text-gray-500">Click a pin to view quick studio summary</span>
             </div>
 
-            <div className="relative w-full h-72 sm:h-80 bg-gradient-to-br from-amber-50 via-stone-100 to-orange-50 rounded-2xl border border-gray-200 overflow-hidden flex items-center justify-center">
+            <div className="relative w-full h-72 sm:h-80 bg-gradient-to-br from-amber-50 via-rose-50 to-orange-50 rounded-2xl border border-gray-200 overflow-hidden flex items-center justify-center">
               {/* Simulated map grid lines */}
               <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#e11d48_1px,transparent_1px)] [background-size:24px_24px]"></div>
 
@@ -237,7 +237,7 @@ export default function CustomerDashboard() {
               </svg>
 
               <div className="absolute top-3 left-4 bg-white/90 backdrop-blur-xs px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-bold text-gray-700 shadow-2xs flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-teal-600" /> Pune Metro Region
+                <MapPin className="w-3.5 h-3.5 text-rose-600" /> Pune Metro Region
               </div>
 
               {/* Pins placed relative to Pune locations */}
@@ -262,11 +262,11 @@ export default function CustomerDashboard() {
                       onClick={() => setActivePin(isSelected ? null : p)}
                       className={`group flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shadow-md text-xs font-bold cursor-pointer transition transform hover:scale-110 ${
                         isSelected
-                          ? 'bg-teal-600 text-white ring-4 ring-teal-200 scale-105'
-                          : 'bg-white text-gray-900 border border-teal-300 hover:bg-stone-100'
+                          ? 'bg-rose-600 text-white ring-4 ring-rose-200 scale-105'
+                          : 'bg-white text-gray-900 border border-rose-300 hover:bg-rose-50'
                       }`}
                     >
-                      <Camera className="w-3.5 h-3.5 text-teal-600" />
+                      <Camera className="w-3.5 h-3.5 text-rose-600" />
                       <span className="hidden sm:inline">{p.shop_name}</span>
                       <span className="text-[10px] opacity-80">({p.distance_km}km)</span>
                     </button>
@@ -276,7 +276,7 @@ export default function CustomerDashboard() {
 
               {/* Pin detail popup */}
               {activePin && (
-                <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 bg-white rounded-2xl p-4 shadow-xl border border-teal-200 z-20 animate-in fade-in slide-in-from-bottom-2">
+                <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 bg-white rounded-2xl p-4 shadow-xl border border-rose-200 z-20 animate-in fade-in slide-in-from-bottom-2">
                   <div className="flex justify-between items-start">
                     <div>
                       <h4 className="font-extrabold text-sm text-gray-900">{activePin.shop_name}</h4>
@@ -290,10 +290,10 @@ export default function CustomerDashboard() {
                     </button>
                   </div>
                   <div className="flex items-center justify-between mt-3 pt-2 border-t border-gray-100">
-                    <span className="text-xs font-bold text-teal-600">{formatINR(activePin.avg_price_per_day)}/day</span>
+                    <span className="text-xs font-bold text-rose-600">{formatINR(activePin.avg_price_per_day)}/day</span>
                     <Link
                       to={`/photographer/${activePin.id}`}
-                      className="text-xs font-bold px-3 py-1.5 rounded-lg bg-teal-600 text-white hover:bg-teal-700"
+                      className="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700"
                     >
                       View Profile →
                     </Link>
@@ -307,7 +307,7 @@ export default function CustomerDashboard() {
         {/* Results Counter */}
         <div className="flex items-center justify-between mb-4">
           <p className="text-xs sm:text-sm font-bold text-gray-700">
-            Showing <span className="text-teal-600">{filteredPhotographers.length}</span> verified studios nearby
+            Showing <span className="text-rose-600">{filteredPhotographers.length}</span> verified studios nearby
           </p>
           <span className="text-xs text-gray-400">All prices in Indian Rupees (₹)</span>
         </div>
@@ -318,7 +318,7 @@ export default function CustomerDashboard() {
             {filteredPhotographers.map((photographer) => (
               <div
                 key={photographer.id}
-                className="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-xs hover:shadow-md transition-all flex flex-col group"
+                className="bg-white rounded-3xl overflow-hidden border border-rose-100 shadow-xs hover:shadow-md transition-all flex flex-col group"
               >
                 {/* Photo Thumbnail */}
                 <div className="relative h-52 overflow-hidden bg-gray-100">
@@ -338,7 +338,7 @@ export default function CustomerDashboard() {
 
                   {/* Distance Badge */}
                   <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white font-medium text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-teal-300" /> {photographer.distance_km} km away
+                    <MapPin className="w-3 h-3 text-rose-300" /> {photographer.distance_km} km away
                   </div>
 
                   {/* Owner Avatar & Area at bottom of image */}
@@ -349,7 +349,7 @@ export default function CustomerDashboard() {
                         alt={photographer.owner_name}
                         className="w-7 h-7 rounded-full border-2 border-white object-cover"
                       />
-                      <span className="text-xs font-medium text-stone-200">
+                      <span className="text-xs font-medium text-rose-100">
                         {photographer.owner_name}
                       </span>
                     </div>
@@ -363,7 +363,7 @@ export default function CustomerDashboard() {
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-1.5">
-                      <h3 className="font-extrabold text-lg text-gray-900 group-hover:text-teal-600 transition">
+                      <h3 className="font-extrabold text-lg text-gray-900 group-hover:text-rose-600 transition">
                         {photographer.shop_name}
                       </h3>
                     </div>
@@ -377,7 +377,7 @@ export default function CustomerDashboard() {
                       {photographer.styles.map((style) => (
                         <span
                           key={style}
-                          className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-stone-100 text-teal-700 border border-stone-200"
+                          className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-100"
                         >
                           {style}
                         </span>
@@ -397,7 +397,7 @@ export default function CustomerDashboard() {
 
                     <Link
                       to={`/photographer/${photographer.id}`}
-                      className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-xs transition"
+                      className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition"
                     >
                       View Profile →
                     </Link>
@@ -415,7 +415,7 @@ export default function CustomerDashboard() {
             </p>
             <button
               onClick={clearFilters}
-              className="mt-4 px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 cursor-pointer"
+              className="mt-4 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer"
             >
               Reset Filters
             </button>

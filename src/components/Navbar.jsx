@@ -44,7 +44,7 @@ export default function Navbar() {
   const userSubtitle = currentUser?.type === 'customer' ? 'Customer' : 'Photographer';
 
   return (
-    <nav className="bg-white/95 backdrop-blur-md shadow-xs border-b border-stone-200 sticky top-0 z-40">
+    <nav className="bg-white/95 backdrop-blur-md shadow-xs border-b border-rose-100 sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         <Link
           to={currentUser?.type === 'photographer' ? '/photographer-dashboard' : currentUser?.type === 'customer' ? '/dashboard' : '/'}
@@ -57,37 +57,37 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
           {currentUser?.type === 'customer' ? (
             <>
-              <Link to="/dashboard" className={`hover:text-teal-600 transition ${location.pathname === '/dashboard' ? 'text-teal-600 font-bold' : ''}`}>
+              <Link to="/dashboard" className={`hover:text-rose-600 transition ${location.pathname === '/dashboard' ? 'text-rose-600 font-bold' : ''}`}>
                 Explore Studios
               </Link>
-              <Link to="/my-bookings" className={`hover:text-teal-600 transition ${location.pathname.startsWith('/my-bookings') || location.pathname.startsWith('/booking/') ? 'text-teal-600 font-bold' : ''}`}>
+              <Link to="/my-bookings" className={`hover:text-rose-600 transition ${location.pathname.startsWith('/my-bookings') || location.pathname.startsWith('/booking/') ? 'text-rose-600 font-bold' : ''}`}>
                 My Bookings
               </Link>
-              <Link to="/support" className={`hover:text-teal-600 transition ${location.pathname === '/support' ? 'text-teal-600 font-bold' : ''}`}>
+              <Link to="/support" className={`hover:text-rose-600 transition ${location.pathname === '/support' ? 'text-rose-600 font-bold' : ''}`}>
                 Help & FAQs
               </Link>
             </>
           ) : currentUser?.type === 'photographer' ? (
             <>
-              <Link to="/photographer-dashboard" className={`hover:text-teal-600 transition ${location.pathname === '/photographer-dashboard' ? 'text-teal-600 font-bold' : ''}`}>
+              <Link to="/photographer-dashboard" className={`hover:text-rose-600 transition ${location.pathname === '/photographer-dashboard' ? 'text-rose-600 font-bold' : ''}`}>
                 Photographer Dashboard
               </Link>
-              <Link to="/pricing" className={`hover:text-teal-600 transition ${location.pathname === '/pricing' ? 'text-teal-600 font-bold' : ''}`}>
+              <Link to="/pricing" className={`hover:text-rose-600 transition ${location.pathname === '/pricing' ? 'text-rose-600 font-bold' : ''}`}>
                 Founding Membership (₹999/yr)
               </Link>
-              <Link to="/support" className={`hover:text-teal-600 transition ${location.pathname === '/support' ? 'text-teal-600 font-bold' : ''}`}>
+              <Link to="/support" className={`hover:text-rose-600 transition ${location.pathname === '/support' ? 'text-rose-600 font-bold' : ''}`}>
                 Help & FAQs
               </Link>
             </>
           ) : (
             <>
-              <Link to="/dashboard" className="hover:text-teal-600 transition">
+              <Link to="/dashboard" className="hover:text-rose-600 transition">
                 Browse Photographers
               </Link>
-              <Link to="/pricing" className="hover:text-teal-600 transition">
+              <Link to="/pricing" className="hover:text-rose-600 transition">
                 Pricing (₹999/yr)
               </Link>
-              <Link to="/support" className="hover:text-teal-600 transition">
+              <Link to="/support" className="hover:text-rose-600 transition">
                 Help & FAQs
               </Link>
             </>
@@ -103,7 +103,7 @@ export default function Navbar() {
               setDevFeedbackSuccess(false);
               setHelpModalOpen(true);
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-teal-200 text-teal-700 bg-stone-100 hover:bg-stone-200 text-xs font-bold transition cursor-pointer shadow-2xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 text-rose-700 bg-rose-50 hover:bg-rose-100 text-xs font-bold transition cursor-pointer shadow-2xs"
             title="Need help? Click to send feedback or report issue to our developer team"
           >
             <HelpCircle className="w-3.5 h-3.5" />
@@ -114,13 +114,13 @@ export default function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="flex items-center gap-2.5 p-1.5 pl-2.5 rounded-full border border-gray-200 hover:border-teal-300 hover:bg-stone-100/50 transition cursor-pointer"
+                className="flex items-center gap-2.5 p-1.5 pl-2.5 rounded-full border border-gray-200 hover:border-rose-300 hover:bg-rose-50/50 transition cursor-pointer"
               >
                 <div className="text-left hidden sm:block">
                   <p className="text-xs font-bold text-gray-800 leading-tight">{displayName}</p>
-                  <p className="text-[10px] text-teal-600 font-semibold uppercase tracking-wider">{userSubtitle}</p>
+                  <p className="text-[10px] text-rose-600 font-semibold uppercase tracking-wider">{userSubtitle}</p>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-teal-500 to-teal-400 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-rose-400 text-white font-bold flex items-center justify-center text-sm shadow-xs">
                   {displayName.charAt(0)}
                 </div>
                 <span className="text-gray-400 text-xs pr-1">▾</span>
@@ -131,23 +131,23 @@ export default function Navbar() {
                   <div className="px-4 py-2 border-b border-gray-100 mb-1">
                     <p className="text-xs text-gray-400">Signed in as</p>
                     <p className="text-sm font-bold text-gray-800 truncate">{displayName}</p>
-                    <span className="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-stone-100 text-teal-700">
+                    <span className="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700">
                       {currentUser.type === 'customer' ? 'Wedding Client' : 'Studio Owner'}
                     </span>
                   </div>
 
                   {currentUser.type === 'customer' && (
                     <>
-                      <Link to="/dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-stone-100">
+                      <Link to="/dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-rose-50">
                         <Search className="w-4 h-4 text-gray-500" /> Browse Studios
                       </Link>
-                      <Link to="/my-bookings" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-stone-100">
+                      <Link to="/my-bookings" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-rose-50">
                         <Calendar className="w-4 h-4 text-gray-500" /> My Bookings & Delivery
                       </Link>
-                      <Link to="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-stone-100">
+                      <Link to="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-rose-50">
                         <User className="w-4 h-4 text-gray-500" /> My Profile
                       </Link>
-                      <Link to="/support" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-stone-100">
+                      <Link to="/support" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-rose-50">
                         <Shield className="w-4 h-4 text-gray-500" /> Help & Dispute Center
                       </Link>
                     </>
@@ -155,16 +155,16 @@ export default function Navbar() {
 
                   {currentUser.type === 'photographer' && (
                     <>
-                      <Link to="/photographer-dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-stone-100">
+                      <Link to="/photographer-dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-rose-50">
                         <BarChart3 className="w-4 h-4 text-gray-500" /> Active Shoots & Revenue
                       </Link>
-                      <Link to={`/photographer/${currentUser.id}`} onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-stone-100">
+                      <Link to={`/photographer/${currentUser.id}`} onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-rose-50">
                         <Eye className="w-4 h-4 text-gray-500" /> View My Public Profile
                       </Link>
-                      <Link to="/pricing" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-stone-100">
+                      <Link to="/pricing" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-rose-50">
                         <Star className="w-4 h-4 text-gray-500" /> Founding Plan (₹999/yr)
                       </Link>
-                      <Link to="/support" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-stone-100">
+                      <Link to="/support" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-rose-50">
                         <HelpCircle className="w-4 h-4 text-gray-500" /> Help & Developer Feedback
                       </Link>
                     </>
@@ -185,13 +185,13 @@ export default function Navbar() {
             <div className="flex items-center gap-2">
               <Link
                 to="/login"
-                className="text-sm font-semibold text-gray-700 hover:text-teal-600 px-3 py-1.5 rounded-lg hover:bg-stone-100 transition"
+                className="text-sm font-semibold text-gray-700 hover:text-rose-600 px-3 py-1.5 rounded-lg hover:bg-rose-50 transition"
               >
                 Sign In
               </Link>
               <Link
                 to="/login?tab=photographer"
-                className="text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl shadow-xs transition"
+                className="text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl shadow-xs transition"
               >
                 Join as Studio
               </Link>
@@ -206,7 +206,7 @@ export default function Navbar() {
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <span className="p-2 bg-stone-200 text-teal-700 rounded-xl">
+                <span className="p-2 bg-rose-100 text-rose-700 rounded-xl">
                   <Code className="w-4 h-4" />
                 </span>
                 <div>
@@ -267,7 +267,7 @@ export default function Navbar() {
                       required
                       value={devFeedbackForm.name}
                       onChange={(e) => setDevFeedbackForm({ ...devFeedbackForm, name: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                     />
                   </div>
                   <div>
@@ -279,7 +279,7 @@ export default function Navbar() {
                       required
                       value={devFeedbackForm.email}
                       onChange={(e) => setDevFeedbackForm({ ...devFeedbackForm, email: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-semibold focus:outline-hidden focus:border-rose-500"
                     />
                   </div>
                 </div>
@@ -291,7 +291,7 @@ export default function Navbar() {
                   <select
                     value={devFeedbackForm.category}
                     onChange={(e) => setDevFeedbackForm({ ...devFeedbackForm, category: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-semibold bg-white focus:outline-hidden focus:border-teal-500"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-semibold bg-white focus:outline-hidden focus:border-rose-500"
                   >
                     <option value="Bug / Technical Issue">Bug / Technical Glitch</option>
                     <option value="Payment / Gateway Issue">Payment & Escrow Milestone Issue</option>
@@ -310,7 +310,7 @@ export default function Navbar() {
                     value={devFeedbackForm.message}
                     onChange={(e) => setDevFeedbackForm({ ...devFeedbackForm, message: e.target.value })}
                     placeholder="Describe the issue, what happened, or your thoughts for the developer team..."
-                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-medium focus:outline-hidden focus:border-teal-500"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-medium focus:outline-hidden focus:border-rose-500"
                   ></textarea>
                 </div>
 
@@ -324,7 +324,7 @@ export default function Navbar() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-md shadow-stone-800/20 cursor-pointer flex items-center gap-1.5"
+                    className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md shadow-rose-900/20 cursor-pointer flex items-center gap-1.5"
                   >
                     <Send className="w-3.5 h-3.5" /> Send to Developer Team
                   </button>

@@ -120,12 +120,12 @@ export default function PhotographerDashboard() {
         )}
 
         {/* Top Header Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <img
               src={photographer?.profile_photo}
               alt={photographer?.owner_name}
-              className="w-16 h-16 rounded-full border-2 border-teal-200 object-cover shadow-sm bg-stone-100"
+              className="w-16 h-16 rounded-full border-2 border-rose-200 object-cover shadow-sm bg-rose-50"
             />
             <div>
               <div className="flex items-center gap-2">
@@ -145,13 +145,13 @@ export default function PhotographerDashboard() {
           <div className="flex gap-2">
             <Link
               to={`/photographer/${photographerId}`}
-              className="px-4 py-2 text-xs font-bold text-teal-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition flex items-center gap-1.5"
+              className="px-4 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl transition flex items-center gap-1.5"
             >
               <Eye className="w-3.5 h-3.5" /> View Public Profile
             </Link>
             <Link
               to="/pricing"
-              className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-amber-700 rounded-xl shadow-xs transition flex items-center gap-1.5"
+              className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 rounded-xl shadow-xs transition flex items-center gap-1.5"
             >
               <Star className="w-3.5 h-3.5" /> Plans (₹99/mo · ₹999/yr)
             </Link>
@@ -176,9 +176,9 @@ export default function PhotographerDashboard() {
           </div>
 
           {/* Card 2: Remaining Amount */}
-          <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs flex flex-col justify-between">
+          <div className="bg-white rounded-3xl p-5 border border-rose-100 shadow-xs flex flex-col justify-between">
             <div>
-              <span className="text-[10px] font-extrabold text-teal-700 uppercase tracking-wider block">
+              <span className="text-[10px] font-extrabold text-rose-700 uppercase tracking-wider block">
                 Remaining Active Balance
               </span>
               <p className="text-2xl sm:text-3xl font-black text-gray-900 mt-1">
@@ -186,7 +186,7 @@ export default function PhotographerDashboard() {
               </p>
             </div>
             <p className="text-[11px] text-gray-500 mt-3 pt-2 border-t border-gray-100 flex items-center gap-1">
-              <Lock className="w-3 h-3 text-teal-600" /> Locked in active deals
+              <Lock className="w-3 h-3 text-rose-600" /> Locked in active deals
             </p>
           </div>
 
@@ -217,7 +217,7 @@ export default function PhotographerDashboard() {
 
           {/* Card 4: Action Required (Overdue & Pending Proofs) */}
           <div className={`bg-white rounded-3xl p-5 border shadow-xs flex flex-col justify-between ${
-            overdueCount > 0 ? 'border-red-300 ring-2 ring-red-200' : 'border-amber-100'
+            overdueCount > 0 ? 'border-red-300 ring-2 ring-red-100' : 'border-amber-100'
           }`}>
             <div>
               <span className="text-[10px] font-extrabold text-red-700 uppercase tracking-wider block flex items-center gap-1">
@@ -243,7 +243,7 @@ export default function PhotographerDashboard() {
 
         {/* Dedicated Section: New Bookings Awaiting Approval */}
         {pendingApprovalList.length > 0 && (
-          <div className="bg-gradient-to-br from-purple-50 via-white to-stone-100 rounded-3xl p-6 sm:p-7 border-2 border-purple-200 shadow-sm space-y-4">
+          <div className="bg-gradient-to-br from-purple-50 via-white to-rose-50 rounded-3xl p-6 sm:p-7 border-2 border-purple-200 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center font-black shadow-xs">
@@ -366,7 +366,7 @@ export default function PhotographerDashboard() {
         )}
 
         {/* Section: Booked Wedding Clients with Filters */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <h2 className="text-lg font-black text-gray-900">
@@ -409,7 +409,7 @@ export default function PhotographerDashboard() {
                   filterMode === 'action_required'
                     ? 'bg-red-600 text-white shadow-xs'
                     : overdueCount > 0
-                    ? 'text-red-700 bg-red-50 hover:bg-red-200'
+                    ? 'text-red-700 bg-red-50 hover:bg-red-100'
                     : 'text-gray-500 hover:text-gray-800'
                 }`}
               >
@@ -488,7 +488,7 @@ export default function PhotographerDashboard() {
                         ? 'border-purple-300 bg-purple-50/20 hover:border-purple-400'
                         : isOverdue
                         ? 'border-red-300 bg-red-50/20 hover:bg-red-50/40 hover:border-red-400'
-                        : 'border-gray-200 hover:border-teal-400 hover:bg-stone-100/20'
+                        : 'border-gray-200 hover:border-rose-400 hover:bg-rose-50/20'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -498,15 +498,15 @@ export default function PhotographerDashboard() {
                             isPendingApproval
                               ? 'bg-purple-100 text-purple-700 ring-2 ring-purple-200'
                               : isOverdue
-                              ? 'bg-red-200 text-red-700 ring-2 ring-red-200'
-                              : 'bg-stone-200 text-teal-700'
+                              ? 'bg-red-100 text-red-700 ring-2 ring-red-200'
+                              : 'bg-rose-100 text-rose-700'
                           }`}
                         >
                           {customer?.name ? customer.name.charAt(0) : 'P'}
                         </div>
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="font-extrabold text-base text-gray-900 group-hover:text-teal-600 transition">
+                            <h3 className="font-extrabold text-base text-gray-900 group-hover:text-rose-600 transition">
                               {customer?.name || 'Customer'}
                             </h3>
                             <StatusBadge status={badgeStatus} />
@@ -582,7 +582,7 @@ export default function PhotographerDashboard() {
 
                           <Link
                             to={`/photographer-dashboard/customer/${booking.id}`}
-                            className="px-3.5 py-1.5 bg-stone-100 hover:bg-stone-200 text-teal-700 rounded-lg text-xs font-bold transition flex items-center gap-1"
+                            className="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold transition flex items-center gap-1"
                           >
                             Manage Milestones →
                           </Link>

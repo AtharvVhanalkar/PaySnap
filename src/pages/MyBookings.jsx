@@ -42,7 +42,7 @@ export default function MyBookings() {
           </div>
           <Link
             to="/dashboard"
-            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs transition"
+            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition"
           >
             + Book Another Studio
           </Link>
@@ -54,7 +54,7 @@ export default function MyBookings() {
             onClick={() => setActiveTab('active')}
             className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'active'
-                ? 'border-teal-600 text-teal-600'
+                ? 'border-rose-600 text-rose-600'
                 : 'border-transparent text-gray-400 hover:text-gray-700'
             }`}
           >
@@ -64,7 +64,7 @@ export default function MyBookings() {
             onClick={() => setActiveTab('past')}
             className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'past'
-                ? 'border-teal-600 text-teal-600'
+                ? 'border-rose-600 text-rose-600'
                 : 'border-transparent text-gray-400 hover:text-gray-700'
             }`}
           >
@@ -107,7 +107,7 @@ export default function MyBookings() {
                   className={`bg-white rounded-3xl p-6 border transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 ${
                     isOverdue
                       ? 'border-red-300 ring-2 ring-red-200 shadow-md'
-                      : 'border-stone-200 shadow-2xs hover:shadow-md'
+                      : 'border-rose-100 shadow-2xs hover:shadow-md'
                   }`}
                 >
                   <div className="flex items-start gap-4 flex-1">
@@ -184,7 +184,7 @@ export default function MyBookings() {
                       className={`px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs transition ${
                         isOverdue
                           ? 'bg-red-600 hover:bg-red-700 text-white'
-                          : 'bg-teal-600 hover:bg-teal-700 text-white'
+                          : 'bg-rose-600 hover:bg-rose-700 text-white'
                       }`}
                     >
                       {isOverdue ? 'Clear Overdue Milestone →' : 'View Details & Previews →'}
@@ -203,7 +203,7 @@ export default function MyBookings() {
             </p>
             <Link
               to="/dashboard"
-              className="inline-block mt-4 px-6 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 shadow-xs"
+              className="inline-block mt-4 px-6 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 shadow-xs"
             >
               Browse Photographers in Pune →
             </Link>

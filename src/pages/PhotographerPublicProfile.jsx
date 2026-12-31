@@ -21,7 +21,7 @@ export default function PhotographerPublicProfile() {
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="text-center">
             <h2 className="text-xl font-bold text-gray-800">Photographer not found</h2>
-            <Link to="/dashboard" className="text-teal-600 underline text-sm mt-2 block">
+            <Link to="/dashboard" className="text-rose-600 underline text-sm mt-2 block">
               Return to studios
             </Link>
           </div>
@@ -69,10 +69,10 @@ export default function PhotographerPublicProfile() {
               <h1 className="text-xl sm:text-3xl font-extrabold leading-tight">
                 {photographer.shop_name}
               </h1>
-              <p className="text-xs sm:text-sm text-teal-200 font-medium flex items-center gap-1 mt-0.5">
+              <p className="text-xs sm:text-sm text-rose-200 font-medium flex items-center gap-1 mt-0.5">
                 <span>Lead: {photographer.owner_name}</span>
-                <span className="text-teal-300">·</span>
-                <MapPin className="w-3.5 h-3.5 text-teal-300 inline" />
+                <span className="text-rose-300">·</span>
+                <MapPin className="w-3.5 h-3.5 text-rose-300 inline" />
                 <span>{photographer.location.area}, Pune</span>
               </p>
             </div>
@@ -81,7 +81,7 @@ export default function PhotographerPublicProfile() {
       </div>
 
       {/* Profile Overview Bar */}
-      <div className="bg-white border-b border-stone-200 shadow-2xs">
+      <div className="bg-white border-b border-rose-100 shadow-2xs">
         <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
             <StarRating rating={photographer.rating} count={photographer.review_count} />
@@ -94,14 +94,14 @@ export default function PhotographerPublicProfile() {
               href={photographer.map_link}
               target="_blank"
               rel="noreferrer"
-              className="text-teal-600 font-semibold hover:underline flex items-center gap-1.5"
+              className="text-rose-600 font-semibold hover:underline flex items-center gap-1.5"
             >
               <ExternalLink className="w-3.5 h-3.5" /> View on Google Maps
             </a>
             <span className="text-gray-300">|</span>
             <a
               href={`tel:${photographer.phone}`}
-              className="text-gray-600 font-semibold hover:text-teal-600 flex items-center gap-1.5"
+              className="text-gray-600 font-semibold hover:text-rose-600 flex items-center gap-1.5"
             >
               <Phone className="w-3.5 h-3.5" /> +91 {photographer.phone}
             </a>
@@ -110,7 +110,7 @@ export default function PhotographerPublicProfile() {
           {/* Desktop Book Now */}
           <button
             onClick={handleBookClick}
-            className="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md shadow-rose-900/20 transition cursor-pointer"
           >
             Book Studio with Payment Shield →
           </button>
@@ -125,7 +125,7 @@ export default function PhotographerPublicProfile() {
             onClick={() => setActiveTab('portfolio')}
             className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'portfolio'
-                ? 'border-teal-600 text-teal-600'
+                ? 'border-rose-600 text-rose-600'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -136,7 +136,7 @@ export default function PhotographerPublicProfile() {
             onClick={() => setActiveTab('packages')}
             className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'packages'
-                ? 'border-teal-600 text-teal-600'
+                ? 'border-rose-600 text-rose-600'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -147,7 +147,7 @@ export default function PhotographerPublicProfile() {
             onClick={() => setActiveTab('reviews')}
             className={`pb-3 border-b-2 transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'reviews'
-                ? 'border-teal-600 text-teal-600'
+                ? 'border-rose-600 text-rose-600'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -164,7 +164,7 @@ export default function PhotographerPublicProfile() {
               </p>
               <div className="flex gap-2">
                 {photographer.styles.map((s) => (
-                  <span key={s} className="text-xs bg-stone-100 text-teal-700 px-2 py-0.5 rounded-md font-semibold">
+                  <span key={s} className="text-xs bg-rose-50 text-rose-700 px-2 py-0.5 rounded-md font-semibold">
                     {s}
                   </span>
                 ))}
@@ -202,13 +202,13 @@ export default function PhotographerPublicProfile() {
                 key={pkg.id}
                 className={`bg-white rounded-3xl p-6 border transition flex flex-col justify-between ${
                   idx === 1
-                    ? 'border-teal-400 shadow-md ring-2 ring-teal-200'
-                    : 'border-stone-200 shadow-2xs'
+                    ? 'border-rose-400 shadow-md ring-2 ring-rose-200'
+                    : 'border-rose-100 shadow-2xs'
                 }`}
               >
                 <div>
                   {idx === 1 && (
-                    <span className="inline-block bg-teal-600 text-white text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full mb-3">
+                    <span className="inline-block bg-rose-600 text-white text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full mb-3">
                       Most Popular
                     </span>
                   )}
@@ -228,8 +228,8 @@ export default function PhotographerPublicProfile() {
                         <span>{item}</span>
                       </li>
                     ))}
-                    <li className="flex items-center gap-2 text-teal-700 font-medium">
-                      <Check className="w-3.5 h-3.5 text-teal-500 shrink-0" />
+                    <li className="flex items-center gap-2 text-rose-700 font-medium">
+                      <Check className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                       <span>10 Demo Previews before final release</span>
                     </li>
                   </ul>
@@ -239,8 +239,8 @@ export default function PhotographerPublicProfile() {
                   onClick={handleBookClick}
                   className={`w-full py-3 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer ${
                     idx === 1
-                      ? 'bg-teal-600 hover:bg-teal-700 text-white shadow-xs'
-                      : 'bg-stone-100 hover:bg-stone-200 text-teal-800'
+                      ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-xs'
+                      : 'bg-rose-50 hover:bg-rose-100 text-rose-800'
                   }`}
                 >
                   Select & Book {pkg.name} →
@@ -254,10 +254,10 @@ export default function PhotographerPublicProfile() {
         {activeTab === 'reviews' && (
           <div className="space-y-4 max-w-3xl">
             {photographer.reviews.map((rev) => (
-              <div key={rev.id} className="bg-white rounded-2xl p-5 border border-stone-200 shadow-2xs">
+              <div key={rev.id} className="bg-white rounded-2xl p-5 border border-rose-100 shadow-2xs">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-stone-200 text-teal-700 font-bold flex items-center justify-center text-xs">
+                    <div className="w-8 h-8 rounded-full bg-rose-100 text-rose-700 font-bold flex items-center justify-center text-xs">
                       {rev.customer_name.charAt(0)}
                     </div>
                     <div>
@@ -296,7 +296,7 @@ export default function PhotographerPublicProfile() {
       )}
 
       {/* Mobile Sticky Booking Bar */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-teal-200 p-3 shadow-xl z-40 flex items-center justify-between">
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-rose-200 p-3 shadow-xl z-40 flex items-center justify-between">
         <div>
           <span className="text-[10px] text-gray-400 block uppercase font-bold">Shoot Rate</span>
           <span className="text-base font-extrabold text-gray-900">
@@ -305,7 +305,7 @@ export default function PhotographerPublicProfile() {
         </div>
         <button
           onClick={handleBookClick}
-          className="px-6 py-2.5 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-md shadow-stone-800/20 cursor-pointer"
+          className="px-6 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs shadow-md shadow-rose-900/20 cursor-pointer"
         >
           Book Now with Shield →
         </button>

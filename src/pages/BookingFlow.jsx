@@ -160,7 +160,7 @@ export default function BookingFlow() {
               </h1>
               <p className="text-sm text-gray-600 max-w-lg mx-auto leading-relaxed">
                 Your payment screenshot of <strong className="text-gray-900 font-extrabold">{formatINR(bookingFee)}</strong> has been sent to{' '}
-                <strong className="text-teal-600">{photographer.shop_name}</strong>.
+                <strong className="text-rose-600">{photographer.shop_name}</strong>.
               </p>
             </div>
 
@@ -184,7 +184,7 @@ export default function BookingFlow() {
               </div>
               <div className="flex justify-between items-center py-1 pt-2">
                 <span className="text-gray-900 font-bold">Booking Fee Paid (Non-Refundable)</span>
-                <span className="font-black text-teal-600 text-sm">{formatINR(bookingFee)}</span>
+                <span className="font-black text-rose-600 text-sm">{formatINR(bookingFee)}</span>
               </div>
             </div>
 
@@ -202,7 +202,7 @@ export default function BookingFlow() {
             <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 to="/my-bookings"
-                className="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs shadow-md transition text-center"
+                className="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-md transition text-center"
               >
                 Track in My Bookings →
               </Link>
@@ -218,15 +218,15 @@ export default function BookingFlow() {
           /* Single-Page Simple Booking Flow */
           <form onSubmit={handleSubmitBooking} className="space-y-6">
             {/* Studio Header Card */}
-            <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-xs flex items-center justify-between gap-4">
+            <div className="bg-white rounded-3xl p-6 border border-rose-100 shadow-xs flex items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <img
                   src={photographer.profile_photo}
                   alt={photographer.owner_name}
-                  className="w-16 h-16 rounded-2xl object-cover border-2 border-teal-200 shadow-xs"
+                  className="w-16 h-16 rounded-2xl object-cover border-2 border-rose-200 shadow-xs"
                 />
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-600 bg-stone-100 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">
                     Book Wedding Studio
                   </span>
                   <h1 className="text-xl font-black text-gray-900 mt-1">
@@ -246,9 +246,9 @@ export default function BookingFlow() {
             </div>
 
             {/* Section 1: Event Details & Package */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-xs space-y-5">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-rose-100 shadow-xs space-y-5">
               <h2 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-teal-600" />
+                <Calendar className="w-4 h-4 text-rose-600" />
                 1. Wedding Event Details
               </h2>
 
@@ -262,7 +262,7 @@ export default function BookingFlow() {
                     required
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-xs font-semibold"
                   />
                 </div>
 
@@ -276,7 +276,7 @@ export default function BookingFlow() {
                     value={venue}
                     onChange={(e) => setVenue(e.target.value)}
                     placeholder="e.g. JW Marriott, Senapati Bapat Road, Pune"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-medium"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-rose-500 text-xs font-medium"
                   />
                 </div>
               </div>
@@ -292,7 +292,7 @@ export default function BookingFlow() {
                       key={pkg.id}
                       className={`block p-3.5 rounded-2xl border-2 cursor-pointer transition ${
                         selectedPkgId === pkg.id
-                          ? 'border-teal-600 bg-stone-100/50 shadow-2xs'
+                          ? 'border-rose-600 bg-rose-50/50 shadow-2xs'
                           : 'border-gray-200 hover:border-gray-300 bg-white'
                       }`}
                     >
@@ -306,10 +306,10 @@ export default function BookingFlow() {
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-extrabold text-gray-900 text-xs">{pkg.name}</span>
                         {selectedPkgId === pkg.id && (
-                          <Check className="w-3.5 h-3.5 text-teal-600" />
+                          <Check className="w-3.5 h-3.5 text-rose-600" />
                         )}
                       </div>
-                      <p className="text-base font-black text-teal-600 mb-1">{formatINR(pkg.price)}</p>
+                      <p className="text-base font-black text-rose-600 mb-1">{formatINR(pkg.price)}</p>
                       <p className="text-[10px] text-gray-500 line-clamp-2">
                         {pkg.items.join(' · ')}
                       </p>
@@ -320,10 +320,10 @@ export default function BookingFlow() {
             </div>
 
             {/* Section 2: Non-Refundable Booking Fee Announcement Card */}
-            <div className="bg-gradient-to-br from-stone-100 via-white to-amber-50 rounded-3xl p-6 sm:p-7 border-2 border-teal-200 shadow-xs space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
+            <div className="bg-gradient-to-br from-rose-50 via-white to-amber-50 rounded-3xl p-6 sm:p-7 border-2 border-rose-200 shadow-xs space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-rose-100">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-teal-600 bg-stone-200 px-2.5 py-0.5 rounded-full inline-block mb-1">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-rose-600 bg-rose-100 px-2.5 py-0.5 rounded-full inline-block mb-1">
                     Step 2 · Initial Token
                   </span>
                   <h2 className="text-lg font-black text-gray-900">
@@ -344,7 +344,7 @@ export default function BookingFlow() {
                 </div>
               </div>
 
-              <div className="p-4 bg-white/80 rounded-2xl border border-stone-200 text-xs text-gray-700 space-y-1.5 leading-relaxed">
+              <div className="p-4 bg-white/80 rounded-2xl border border-rose-100 text-xs text-gray-700 space-y-1.5 leading-relaxed">
                 <p className="font-bold text-gray-900">
                   Why is this fee non-refundable?
                 </p>
@@ -357,13 +357,13 @@ export default function BookingFlow() {
               </div>
 
               {/* Commitment Checkbox */}
-              <label className="flex items-start gap-3 p-4 bg-stone-200/60 rounded-2xl border-2 border-teal-300 cursor-pointer hover:bg-stone-200/90 transition">
+              <label className="flex items-start gap-3 p-4 bg-rose-100/60 rounded-2xl border-2 border-rose-300 cursor-pointer hover:bg-rose-100/90 transition">
                 <input
                   type="checkbox"
                   required
                   checked={commitmentChecked}
                   onChange={(e) => setCommitmentChecked(e.target.checked)}
-                  className="mt-0.5 w-5 h-5 text-teal-600 rounded-md border-gray-300 focus:ring-teal-500 shrink-0"
+                  className="mt-0.5 w-5 h-5 text-rose-600 rounded-md border-gray-300 focus:ring-rose-500 shrink-0"
                 />
                 <div className="text-xs">
                   <span className="font-extrabold text-gray-900 block">
@@ -377,9 +377,9 @@ export default function BookingFlow() {
             </div>
 
             {/* Section 3: Payment & Screenshot Upload */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-xs space-y-5">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-rose-100 shadow-xs space-y-5">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-teal-600">
+                <span className="text-xs font-bold uppercase tracking-wider text-rose-600">
                   Step 3 · Pay & Upload Proof
                 </span>
                 <h2 className="text-base font-extrabold text-gray-900 mt-0.5">
@@ -414,7 +414,7 @@ export default function BookingFlow() {
 
                 <div className="text-center sm:text-right w-full sm:w-auto">
                   <span className="text-[10px] font-bold uppercase text-gray-400 block">Amount to Transfer</span>
-                  <span className="text-xl font-black text-teal-600">₹5,000</span>
+                  <span className="text-xl font-black text-rose-600">₹5,000</span>
                 </div>
               </div>
 
@@ -453,7 +453,7 @@ export default function BookingFlow() {
                     </button>
                   </div>
                 ) : (
-                  <div className="border-2 border-dashed border-gray-300 rounded-2xl p-6 text-center hover:border-teal-400 transition bg-gray-50/40">
+                  <div className="border-2 border-dashed border-gray-300 rounded-2xl p-6 text-center hover:border-rose-400 transition bg-gray-50/40">
                     <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
                     <p className="text-xs font-bold text-gray-700">
                       Upload your ₹5,000 payment screenshot
@@ -463,7 +463,7 @@ export default function BookingFlow() {
                     </p>
 
                     <div className="flex flex-wrap items-center justify-center gap-3">
-                      <label className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs cursor-pointer shadow-xs transition">
+                      <label className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer shadow-xs transition">
                         <span>Browse File</span>
                         <input
                           type="file"
@@ -493,7 +493,7 @@ export default function BookingFlow() {
                 className={`w-full py-4 rounded-2xl font-black text-sm text-white shadow-lg transition flex items-center justify-center gap-2 cursor-pointer ${
                   !commitmentChecked || !screenshotUrl || isSubmitting
                     ? 'bg-gray-300 cursor-not-allowed shadow-none'
-                    : 'bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 shadow-stone-800/20'
+                    : 'bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 shadow-rose-900/20'
                 }`}
               >
                 {isSubmitting ? (
