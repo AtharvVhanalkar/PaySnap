@@ -66,7 +66,7 @@ export default function CustomerProfile() {
           </div>
           {hasAnyOverdue && (
             <div className="self-start sm:self-auto">
-              <span className="px-3 py-1.5 rounded-full bg-red-100 text-red-800 border border-red-200 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-2xs">
+              <span className="px-3 py-1.5 rounded-full bg-red-200 text-red-800 border border-red-200 text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-2xs">
                 <AlertCircle className="w-4 h-4 text-red-600" />
                 Action Required (Unpaid Overdue)
               </span>
@@ -76,7 +76,7 @@ export default function CustomerProfile() {
 
         {/* Action Required Alert Banner if customer has overdue payments */}
         {hasAnyOverdue && (
-          <div className="bg-gradient-to-r from-red-600 to-rose-600 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-red-600 to-teal-600 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                 <AlertCircle className="w-7 h-7 text-white" />
@@ -88,14 +88,14 @@ export default function CustomerProfile() {
                   </span>
                   <h3 className="font-black text-base sm:text-lg">Unpaid Milestone Past Due Date</h3>
                 </div>
-                <p className="text-xs text-rose-100 mt-1 max-w-xl leading-relaxed">
+                <p className="text-xs text-stone-200 mt-1 max-w-xl leading-relaxed">
                   One or more milestone payment dates have passed without payment or verification screenshot. Complete pending milestones to prevent photo release holds.
                 </p>
               </div>
             </div>
             <Link
               to={`/booking/${overdueBookings[0]?.id}`}
-              className="px-5 py-2.5 bg-white text-rose-700 hover:bg-rose-50 text-xs font-black rounded-xl shadow-md transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto text-center"
+              className="px-5 py-2.5 bg-white text-teal-700 hover:bg-stone-100 text-xs font-black rounded-xl shadow-md transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto text-center"
             >
               Pay Overdue Milestone →
             </Link>
@@ -110,10 +110,10 @@ export default function CustomerProfile() {
         )}
 
         {/* Profile Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs">
           <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 pb-6 border-b border-gray-100 text-center sm:text-left">
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-rose-500 to-rose-400 text-white text-2xl font-black flex items-center justify-center shadow-md">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-teal-500 to-teal-400 text-white text-2xl font-black flex items-center justify-center shadow-md">
                 {formData.name.charAt(0)}
               </div>
               <div>
@@ -128,7 +128,7 @@ export default function CustomerProfile() {
                   )}
                 </div>
                 <p className="text-xs text-gray-500 mt-0.5">{formData.email}</p>
-                <div className="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-extrabold uppercase tracking-wider">
+                <div className="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-stone-100 text-teal-700 text-[10px] font-extrabold uppercase tracking-wider">
                   Verified Client · Pune
                 </div>
               </div>
@@ -136,7 +136,7 @@ export default function CustomerProfile() {
 
             <button
               onClick={() => setIsEditing(!isEditing)}
-              className="px-4 py-2 border border-gray-300 hover:border-rose-400 text-xs font-bold rounded-xl transition cursor-pointer text-gray-700 hover:text-rose-600"
+              className="px-4 py-2 border border-gray-300 hover:border-teal-400 text-xs font-bold rounded-xl transition cursor-pointer text-gray-700 hover:text-teal-600"
             >
               {isEditing ? 'Cancel Edit' : 'Edit Profile'}
             </button>
@@ -152,7 +152,7 @@ export default function CustomerProfile() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 font-medium focus:outline-hidden focus:border-rose-500"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 font-medium focus:outline-hidden focus:border-teal-500"
                   />
                 </div>
                 <div>
@@ -162,7 +162,7 @@ export default function CustomerProfile() {
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 font-medium focus:outline-hidden focus:border-rose-500"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 font-medium focus:outline-hidden focus:border-teal-500"
                   />
                 </div>
               </div>
@@ -174,7 +174,7 @@ export default function CustomerProfile() {
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 font-medium focus:outline-hidden focus:border-rose-500"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 font-medium focus:outline-hidden focus:border-teal-500"
                 />
               </div>
 
@@ -185,14 +185,14 @@ export default function CustomerProfile() {
                   required
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 font-medium focus:outline-hidden focus:border-rose-500"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 font-medium focus:outline-hidden focus:border-teal-500"
                 />
               </div>
 
               <div className="flex justify-end pt-2">
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
+                  className="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
                 >
                   Save Changes
                 </button>
@@ -210,14 +210,14 @@ export default function CustomerProfile() {
               </div>
               <div>
                 <span className="text-gray-400 block font-bold uppercase text-[10px]">Registered Shoots</span>
-                <span className="font-extrabold text-rose-600 text-sm">{bookings.length} Bookings</span>
+                <span className="font-extrabold text-teal-600 text-sm">{bookings.length} Bookings</span>
               </div>
             </div>
           )}
         </div>
 
         {/* Bookings / Shoots Associated with Customer */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-xs space-y-4">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-gray-100">
             <div>
               <h2 className="text-lg font-black text-gray-900">
@@ -229,7 +229,7 @@ export default function CustomerProfile() {
             </div>
             <Link
               to="/my-bookings"
-              className="text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1"
+              className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center gap-1"
             >
               View All <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -290,7 +290,7 @@ export default function CustomerProfile() {
                           className={`px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs ${
                             isOverdue
                               ? 'bg-red-600 hover:bg-red-700 text-white'
-                              : 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200'
+                              : 'bg-stone-100 text-teal-700 hover:bg-stone-200 border border-teal-200'
                           }`}
                         >
                           {isOverdue ? 'Clear Payment Now →' : 'View Milestones'}
@@ -308,24 +308,24 @@ export default function CustomerProfile() {
         <div className="grid sm:grid-cols-2 gap-4">
           <Link
             to="/my-bookings"
-            className="p-5 bg-white rounded-3xl border border-rose-100 shadow-2xs hover:shadow-md transition flex items-center justify-between"
+            className="p-5 bg-white rounded-3xl border border-stone-200 shadow-2xs hover:shadow-md transition flex items-center justify-between"
           >
             <div>
               <h3 className="font-bold text-sm text-gray-900">Manage My Bookings</h3>
               <p className="text-xs text-gray-500 mt-0.5">Track deliverables, preview photos, and payments</p>
             </div>
-            <span className="text-rose-600 font-bold text-lg">→</span>
+            <span className="text-teal-600 font-bold text-lg">→</span>
           </Link>
 
           <Link
             to="/dashboard"
-            className="p-5 bg-white rounded-3xl border border-rose-100 shadow-2xs hover:shadow-md transition flex items-center justify-between"
+            className="p-5 bg-white rounded-3xl border border-stone-200 shadow-2xs hover:shadow-md transition flex items-center justify-between"
           >
             <div>
               <h3 className="font-bold text-sm text-gray-900">Browse Pune Studios</h3>
               <p className="text-xs text-gray-500 mt-0.5">Explore nearby photographers with locked pricing</p>
             </div>
-            <span className="text-rose-600 font-bold text-lg">→</span>
+            <span className="text-teal-600 font-bold text-lg">→</span>
           </Link>
         </div>
       </main>
