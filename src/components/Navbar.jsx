@@ -47,7 +47,7 @@ export default function Navbar() {
     <nav className="bg-white/95 backdrop-blur-md shadow-xs border-b border-stone-200 sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         <Link
-          to={currentUser?.type === 'photographer' ? '/photographer-dashboard' : currentUser?.type === 'customer' ? '/dashboard' : '/'}
+          to="/"
           className="group flex items-center"
         >
           <Logo size="md" />
