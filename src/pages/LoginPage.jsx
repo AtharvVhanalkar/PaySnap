@@ -8,7 +8,17 @@ import { Check, Shield, Sparkles, Phone, Mail, Lock, Key, ArrowRight } from 'luc
 export default function LoginPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { login } = useApp();
+  const {
+    currentUser,
+    login,
+    signInCustomer,
+    sendEmailVerificationOtp,
+    registerCustomer,
+    signInPhotographer,
+    registerPhotographer,
+  } = useApp();
+  const [authError, setAuthError] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
 
   const isStudioParam = searchParams.get('tab') === 'photographer';
   const [isStudio, setIsStudio] = useState(isStudioParam);
@@ -25,25 +35,36 @@ export default function LoginPage() {
     setStudioMode('signin');
   }, [searchParams]);
 
+  // Redirect automatically once Google OAuth or session completes
+  useEffect(() => {
+    if (currentUser?.type === 'photographer') {
+      navigate('/photographer-dashboard', { replace: true });
+    } else if (currentUser?.type === 'customer') {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [currentUser, navigate]);
+
   // Client Sign In form state
   const [clientSignInForm, setClientSignInForm] = useState({
-    emailOrPhone: 'priya.mehta@email.com',
-    password: 'password123',
+    emailOrPhone: '',
+    password: '',
   });
 
-  // Client Create Account form state (Full name, phone or email, OTP)
+  // Client Create Account form state (Full name, phone, email, password, real OTP)
   const [clientCreateForm, setClientCreateForm] = useState({
     fullName: '',
-    phoneOrEmail: '',
+    phone: '',
+    email: '',
+    password: '',
     otp: '',
   });
-  const [otpSent, setOtpSent] = useState(false);
-  const [demoOtpCode, setDemoOtpCode] = useState('');
+  const [clientOtpSent, setClientOtpSent] = useState(false);
+  const [clientOtpSending, setClientOtpSending] = useState(false);
 
   // Photographer state
   const [photoSignInForm, setPhotoSignInForm] = useState({
-    emailOrPhone: 'rahul@capturedmoments.in',
-    password: 'password123',
+    emailOrPhone: '',
+    password: '',
   });
 
   const [photoCreateForm, setPhotoCreateForm] = useState({
@@ -54,7 +75,10 @@ export default function LoginPage() {
     phone: '',
     email: '',
     password: '',
+    otp: '',
   });
+  const [studioOtpSent, setStudioOtpSent] = useState(false);
+  const [studioOtpSending, setStudioOtpSending] = useState(false);
 
   // Forgot password modal
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
@@ -62,49 +86,131 @@ export default function LoginPage() {
   const [forgotSuccess, setForgotSuccess] = useState(false);
 
   // Handlers
-  const handleClientSignIn = (e) => {
+  const handleClientSignIn = async (e) => {
     e.preventDefault();
-    login('customer', 'c1');
-    navigate('/dashboard');
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      await signInCustomer(clientSignInForm.emailOrPhone, clientSignInForm.password);
+      navigate('/dashboard');
+    } catch (err) {
+      if (err.message?.includes('Failed to fetch')) {
+        setAuthError('Authentication server is unavailable. Please try again when the server is running.');
+      } else {
+        setAuthError(err.message);
+      }
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
-  const handleSendOtp = () => {
-    if (!clientCreateForm.phoneOrEmail) {
-      alert('Please enter your phone number or email first.');
+  const handleSendClientOtp = async () => {
+    if (!clientCreateForm.email) {
+      setAuthError('Please enter your email address first.');
       return;
     }
-    const code = Math.floor(1000 + Math.random() * 9000).toString();
-    setDemoOtpCode(code);
-    setOtpSent(true);
-    // Pre-fill OTP for convenience in demo
-    setClientCreateForm((prev) => ({ ...prev, otp: code }));
+    setAuthError('');
+    setClientOtpSending(true);
+    try {
+      await sendEmailVerificationOtp(clientCreateForm.email, {
+        full_name: clientCreateForm.fullName,
+        phone: clientCreateForm.phone,
+        role: 'customer',
+      });
+      setClientOtpSent(true);
+    } catch (err) {
+      setAuthError(err.message || 'Could not send verification OTP.');
+    } finally {
+      setClientOtpSending(false);
+    }
   };
 
-  const handleClientCreateAccount = (e) => {
+  const handleClientCreateAccount = async (e) => {
     e.preventDefault();
-    if (!clientCreateForm.fullName || !clientCreateForm.phoneOrEmail) {
-      alert('Please fill in your name and phone/email.');
+    if (!clientCreateForm.fullName || !clientCreateForm.phone || !clientCreateForm.email) {
+      setAuthError('Full name, phone number, and email address are required.');
+      return;
+    }
+    if (!clientCreateForm.password || clientCreateForm.password.length < 6) {
+      setAuthError('Password must be at least 6 characters.');
       return;
     }
     if (!clientCreateForm.otp) {
-      alert('Please request and enter the verification OTP.');
+      setAuthError('Please request and enter the 6-digit OTP sent to your email.');
       return;
     }
-    // Simulate successful account creation & login
-    login('customer', 'c1');
-    navigate('/dashboard');
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      await registerCustomer(clientCreateForm);
+      navigate('/dashboard');
+    } catch (err) {
+      setAuthError(err.message || 'Verification failed. Please check your OTP and details.');
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
-  const handleStudioSignIn = (e) => {
+  const handleStudioSignIn = async (e) => {
     e.preventDefault();
-    login('photographer', 'p1');
-    navigate('/photographer-dashboard');
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      await signInPhotographer(photoSignInForm.emailOrPhone, photoSignInForm.password);
+      navigate('/photographer-dashboard');
+    } catch (err) {
+      if (err.message?.includes('Failed to fetch')) {
+        setAuthError('Authentication server is unavailable. Please try again when the server is running.');
+      } else {
+        setAuthError(err.message);
+      }
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
-  const handleStudioCreateAccount = (e) => {
+  const handleSendStudioOtp = async () => {
+    if (!photoCreateForm.email) {
+      setAuthError('Please enter your studio email address first.');
+      return;
+    }
+    setAuthError('');
+    setStudioOtpSending(true);
+    try {
+      await sendEmailVerificationOtp(photoCreateForm.email, {
+        full_name: photoCreateForm.ownerName,
+        shop_name: photoCreateForm.shopName,
+        phone: photoCreateForm.phone,
+        role: 'photographer',
+      });
+      setStudioOtpSent(true);
+    } catch (err) {
+      setAuthError(err.message || 'Could not send verification OTP.');
+    } finally {
+      setStudioOtpSending(false);
+    }
+  };
+
+  const handleStudioCreateAccount = async (e) => {
     e.preventDefault();
-    login('photographer', 'p1');
-    navigate('/photographer-dashboard');
+    if (!photoCreateForm.password || photoCreateForm.password.length < 6) {
+      setAuthError('Password must be at least 6 characters.');
+      return;
+    }
+    if (!photoCreateForm.otp) {
+      setAuthError('Please request and enter the 6-digit OTP sent to your studio email.');
+      return;
+    }
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      await registerPhotographer(photoCreateForm);
+      navigate('/photographer-dashboard');
+    } catch (err) {
+      setAuthError(err.message || 'Studio verification failed. Please check your OTP and details.');
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
   return (
@@ -135,6 +241,12 @@ export default function LoginPage() {
                 : 'Sign in to access your wedding bookings, demo previews and milestones'}
             </p>
           </div>
+
+          {authError && (
+            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold text-center">
+              {authError}
+            </div>
+          )}
 
           {/* ========================================================= */}
           {/* CLIENT PORTAL: SIGN IN AS CLIENT & CREATE ACCOUNT BELOW */}
@@ -183,9 +295,10 @@ export default function LoginPage() {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+                    disabled={authLoading}
+                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer disabled:opacity-60"
                   >
-                    Sign In as Client
+                    {authLoading ? 'Signing In...' : 'Sign In as Client'}
                   </button>
 
                   {/* Create Account Option Placed Below Sign In as Client */}
@@ -195,92 +308,130 @@ export default function LoginPage() {
                     </p>
                     <button
                       type="button"
-                      onClick={() => setClientMode('create')}
+                      onClick={() => {
+                        setAuthError('');
+                        setClientMode('create');
+                      }}
                       className="w-full py-2.5 px-4 rounded-xl border-2 border-teal-200 text-teal-600 hover:bg-stone-100 font-bold text-xs transition cursor-pointer"
                     >
-                      Create Account (Full Name, Phone/Email & OTP) →
+                      Create Account (Name, Phone, Email &amp; OTP) →
                     </button>
                   </div>
                 </form>
               ) : (
-                /* 2. Create Account Option (Full Name, Phone or Email, OTP) */
+                /* 2. Create Account Option (Full Name, Phone, Email, Password, Real Email OTP) */
                 <form onSubmit={handleClientCreateAccount} className="space-y-4">
                   <div className="p-3 bg-stone-100/70 border border-teal-200 rounded-2xl text-xs text-stone-800">
-                    <span className="font-bold block">Quick Verification Registration</span>
-                    Sign up with your phone number or email and verify via instant OTP.
+                    <span className="font-bold block">Verified Account Registration</span>
+                    Enter your valid phone number and email. We send a real verification OTP to your inbox.
                   </div>
 
-                  {/* Full Name */}
-                  <div>
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={clientCreateForm.fullName}
-                      onChange={(e) => setClientCreateForm({ ...clientCreateForm, fullName: e.target.value })}
-                      placeholder="e.g. Priya Mehta"
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
-                    />
-                  </div>
-
-                  {/* Phone Number or Email */}
-                  <div>
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Phone Number or Email Address
-                    </label>
-                    <div className="flex gap-2">
+                  {/* Full Name & Phone Number */}
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
+                        Full Name
+                      </label>
                       <input
                         type="text"
                         required
-                        value={clientCreateForm.phoneOrEmail}
-                        onChange={(e) => setClientCreateForm({ ...clientCreateForm, phoneOrEmail: e.target.value })}
-                        placeholder="9988776655 or priya@email.com"
+                        value={clientCreateForm.fullName}
+                        onChange={(e) => setClientCreateForm({ ...clientCreateForm, fullName: e.target.value })}
+                        placeholder="e.g. Priya Mehta"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
+                        Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        pattern="^\+?\d{10,15}$"
+                        title="Enter a valid 10-15 digit phone number"
+                        value={clientCreateForm.phone}
+                        onChange={(e) => setClientCreateForm({ ...clientCreateForm, phone: e.target.value })}
+                        placeholder="9988776655"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Email Address + Send OTP */}
+                  <div>
+                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
+                      Email Address (Gmail)
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="email"
+                        required
+                        value={clientCreateForm.email}
+                        onChange={(e) => setClientCreateForm({ ...clientCreateForm, email: e.target.value })}
+                        placeholder="yourname@gmail.com"
                         className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
                       />
                       <button
                         type="button"
-                        onClick={handleSendOtp}
-                        className="px-4 py-2.5 bg-gray-900 hover:bg-black text-white text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap"
+                        disabled={clientOtpSending}
+                        onClick={handleSendClientOtp}
+                        className="px-4 py-2.5 bg-gray-900 hover:bg-black text-white text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap disabled:opacity-60"
                       >
-                        {otpSent ? 'Resend OTP' : 'Send OTP'}
+                        {clientOtpSending ? 'Sending...' : clientOtpSent ? 'Resend OTP' : 'Send OTP'}
                       </button>
                     </div>
                   </div>
 
-                  {/* OTP Notification Banner */}
-                  {otpSent && (
-                    <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs rounded-xl flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>OTP dispatched! Demo code: <strong className="font-mono text-sm text-emerald-800">{demoOtpCode}</strong></span>
-                      </div>
+                  {/* OTP Notification Banner (never displays or auto-fills code) */}
+                  {clientOtpSent && (
+                    <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs rounded-xl flex items-center gap-2">
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>
+                        Verification code sent to <strong>{clientCreateForm.email}</strong>. Check your inbox (and spam folder) and enter the code below.
+                      </span>
                     </div>
                   )}
 
-                  {/* OTP Input */}
-                  <div>
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Enter 4-Digit OTP
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      maxLength={6}
-                      value={clientCreateForm.otp}
-                      onChange={(e) => setClientCreateForm({ ...clientCreateForm, otp: e.target.value })}
-                      placeholder="e.g. 4291"
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-sm font-mono tracking-widest text-center font-bold"
-                    />
+                  {/* Password & OTP Input */}
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
+                        Password (min 6 chars)
+                      </label>
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        value={clientCreateForm.password}
+                        onChange={(e) => setClientCreateForm({ ...clientCreateForm, password: e.target.value })}
+                        placeholder="••••••••"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-semibold"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
+                        Email Verification OTP
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        maxLength={8}
+                        value={clientCreateForm.otp}
+                        onChange={(e) => setClientCreateForm({ ...clientCreateForm, otp: e.target.value })}
+                        placeholder="Enter OTP from email"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:border-teal-500 text-xs font-mono tracking-widest text-center font-bold"
+                      />
+                    </div>
                   </div>
 
                   {/* Create Account Action Button */}
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+                    disabled={authLoading}
+                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer disabled:opacity-60"
                   >
-                    Create Account & Proceed
+                    {authLoading ? 'Creating Account...' : 'Create Account & Proceed'}
                   </button>
 
                   {/* Option to return to Sign In as Client */}
@@ -348,9 +499,10 @@ export default function LoginPage() {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+                    disabled={authLoading}
+                    className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer disabled:opacity-60"
                   >
-                    Sign In to Studio Dashboard
+                    {authLoading ? 'Signing In...' : 'Sign In to Studio Dashboard'}
                   </button>
 
                   {/* Join as Studio option placed below Studio Sign In Button */}
@@ -450,37 +602,74 @@ export default function LoginPage() {
 
                   <div>
                     <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Email Address
+                      Studio Email Address (Gmail)
                     </label>
-                    <input
-                      type="email"
-                      required
-                      value={photoCreateForm.email}
-                      onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, email: e.target.value })}
-                      placeholder="rahul@capturedmoments.in"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
-                    />
+                    <div className="flex gap-2">
+                      <input
+                        type="email"
+                        required
+                        value={photoCreateForm.email}
+                        onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, email: e.target.value })}
+                        placeholder="studio@gmail.com"
+                        className="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                      />
+                      <button
+                        type="button"
+                        disabled={studioOtpSending}
+                        onClick={handleSendStudioOtp}
+                        className="px-3.5 py-2 bg-gray-900 hover:bg-black text-white text-xs font-bold rounded-xl transition cursor-pointer whitespace-nowrap disabled:opacity-60"
+                      >
+                        {studioOtpSending ? 'Sending...' : studioOtpSent ? 'Resend OTP' : 'Send OTP'}
+                      </button>
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Password
-                    </label>
-                    <input
-                      type="password"
-                      required
-                      value={photoCreateForm.password}
-                      onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, password: e.target.value })}
-                      placeholder="••••••••"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
-                    />
+                  {studioOtpSent && (
+                    <div className="p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs rounded-xl flex items-center gap-2">
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>
+                        OTP sent to <strong>{photoCreateForm.email}</strong>. Enter the verification code below.
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
+                        Password (min 6 chars)
+                      </label>
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        value={photoCreateForm.password}
+                        onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, password: e.target.value })}
+                        placeholder="••••••••"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:border-teal-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1">
+                        Email Verification OTP
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        maxLength={8}
+                        value={photoCreateForm.otp}
+                        onChange={(e) => setPhotoCreateForm({ ...photoCreateForm, otp: e.target.value })}
+                        placeholder="Enter OTP"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-mono tracking-widest text-center font-bold focus:outline-hidden focus:border-teal-500"
+                      />
+                    </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-amber-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer"
+                    disabled={authLoading}
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-amber-700 text-white font-bold text-sm shadow-md shadow-stone-800/20 transition cursor-pointer disabled:opacity-60"
                   >
-                    Register Studio Profile & Start
+                    {authLoading ? 'Registering Studio...' : 'Register Studio Profile & Start'}
                   </button>
 
                   {/* Return to Studio Sign In */}

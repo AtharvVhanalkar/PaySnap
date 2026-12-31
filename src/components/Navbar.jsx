@@ -5,7 +5,7 @@ import { Search, Calendar, User, Shield, BarChart3, Eye, Star, LogOut, HelpCircl
 import Logo from './Logo';
 
 export default function Navbar() {
-  const { currentUser, logout, getCustomer, getPhotographer } = useApp();
+  const { currentUser, logout, getCustomer, getPhotographer, submitSupportTicket } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,10 +27,14 @@ export default function Navbar() {
     setMenuOpen(false);
   };
 
-  const handleSendDevFeedback = (e) => {
+  const handleSendDevFeedback = async (e) => {
     e.preventDefault();
-    const generated = 'DEV-' + Math.floor(100000 + Math.random() * 900000);
-    setTicketNumber(generated);
+    try {
+      const res = await submitSupportTicket(devFeedbackForm);
+      setTicketNumber(res.ticket?.id || 'DEV-' + Math.floor(100000 + Math.random() * 900000));
+    } catch {
+      setTicketNumber('DEV-' + Math.floor(100000 + Math.random() * 900000));
+    }
     setDevFeedbackSuccess(true);
   };
 

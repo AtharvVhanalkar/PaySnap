@@ -5,15 +5,18 @@ import { useApp } from '../context/AppContext';
 import { Award, Check, CheckCircle, Shield, Sparkles } from 'lucide-react';
 
 export default function PricingPage() {
-  const { login } = useApp();
+  const { currentUser } = useApp();
   const navigate = useNavigate();
   const [billingCycle, setBillingCycle] = useState('yearly'); // 'monthly' | 'yearly'
   const [subscribedPlan, setSubscribedPlan] = useState(null);
 
   const handleSubscribe = (plan) => {
+    if (currentUser?.type !== 'photographer') {
+      navigate('/login?tab=photographer');
+      return;
+    }
     setSubscribedPlan(plan);
     setTimeout(() => {
-      login('photographer', 'p1');
       navigate('/photographer-dashboard');
     }, 1500);
   };
