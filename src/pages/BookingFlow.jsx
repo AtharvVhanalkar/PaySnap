@@ -21,7 +21,7 @@ import {
 export default function BookingFlow() {
   const { photographerId } = useParams();
   const navigate = useNavigate();
-  const { getPhotographer, formatINR, currentUser, addBooking } = useApp();
+  const { getPhotographer, formatINR, currentUser, addBooking, uploadScreenshot } = useApp();
 
   const photographer = getPhotographer(photographerId) || getPhotographer('p1');
 
@@ -72,12 +72,12 @@ export default function BookingFlow() {
     setTimeout(() => setCopiedUpi(false), 2000);
   };
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      const fakeUrl = URL.createObjectURL(file);
-      setScreenshotUrl(fakeUrl);
       setScreenshotName(file.name);
+      const uploadedUrl = await uploadScreenshot(file);
+      setScreenshotUrl(uploadedUrl);
     }
   };
 

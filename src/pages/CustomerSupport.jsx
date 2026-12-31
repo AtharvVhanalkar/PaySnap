@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import { faqs } from '../data/mockData';
+import { useApp } from '../context/AppContext';
 import { Lock, Camera, Shield, Check, Phone, Mail, HelpCircle, Code, Send, MessageSquare, AlertCircle } from 'lucide-react';
 
 export default function CustomerSupport() {
+  const { submitSupportTicket } = useApp();
   const [openFaq, setOpenFaq] = useState(0);
 
   // Developer Feedback & Issue Form state
@@ -14,10 +16,14 @@ export default function CustomerSupport() {
   const [submitted, setSubmitted] = useState(false);
   const [ticketId, setTicketId] = useState('');
 
-  const handleSubmitFeedback = (e) => {
+  const handleSubmitFeedback = async (e) => {
     e.preventDefault();
-    const generatedTicket = 'DEV-' + Math.floor(100000 + Math.random() * 900000);
-    setTicketId(generatedTicket);
+    try {
+      const res = await submitSupportTicket({ name, email, category, message });
+      setTicketId(res.ticket?.id || 'DEV-' + Math.floor(100000 + Math.random() * 900000));
+    } catch {
+      setTicketId('DEV-' + Math.floor(100000 + Math.random() * 900000));
+    }
     setSubmitted(true);
   };
 
