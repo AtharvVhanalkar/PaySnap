@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Logo from '../components/Logo';
-import { Sparkles, AlertTriangle, X, Shield, Check, Plus, Trash2 } from 'lucide-react';
+import { Sparkles, AlertTriangle, X, Shield, Check, Plus, Trash2, ArrowRight, ArrowDown } from 'lucide-react';
 
 export default function LandingPage() {
   const [numPhases, setNumPhases] = useState(3);
@@ -55,6 +55,25 @@ export default function LandingPage() {
     setCustomPhases(updated);
     setNumPhases(updated.length);
   };
+
+  const comparisonRows = [
+    {
+      problem: "The price shrinks at album time.",
+      fix: "Price locked: agreed once, no surprise discounts."
+    },
+    {
+      problem: "Cash and UPI, nothing in writing.",
+      fix: "Clear deal: scope and price recorded digitally."
+    },
+    {
+      problem: "Months of chasing payments.",
+      fix: "3 milestones: advance, progress, final delivery."
+    },
+    {
+      problem: "Will we get what we paid for?",
+      fix: "See first: 10 watermarked previews and a live photo count."
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-[#fafaf9] text-gray-800 flex flex-col">
@@ -182,67 +201,58 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 3rd Section: The Real Problem & Solution Context */}
+      {/* 3rd Section: Challenge in Wedding Photography Comparison Panel */}
       <section className="py-20 px-4 max-w-5xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-xs uppercase tracking-widest text-teal-600 font-bold mb-2">The Challenge in Wedding Photography</h2>
-          <p className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
             Fair to the camera. Fair to the couple.
-          </p>
-          <p className="text-sm sm:text-base text-gray-600 mt-3">
-            Memories captured. Money stuck. A verbal deal lets payments get cut and deliveries get delayed.
+          </h2>
+          <p className="text-base sm:text-lg text-gray-600 mt-3 font-normal">
+            Memories captured. Money stuck. Verbal deals break.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-8">
-          <div className="bg-white rounded-3xl p-8 border border-red-200 shadow-sm relative overflow-hidden">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-5">
-              <AlertTriangle className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">The Common Pitfalls</h3>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li className="flex items-start gap-2">
-                <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                <span>Last-minute discount demands before final album hand-over.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                <span>Informal UPI/cash with no binding digital scope or locked price.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                <span>Photographers chasing clients for months after the event.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                <span>Clients uncertain if their photo count and quality will be honoured.</span>
-              </li>
-            </ul>
+        {/* Comparison Panel */}
+        <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+          {/* Column Titles Header */}
+          <div className="grid grid-cols-1 md:grid-cols-2 bg-stone-50 border-b border-stone-200 text-xs font-bold uppercase tracking-wider text-gray-500 px-6 py-4">
+            <div className="hidden md:block">Without PaySnap</div>
+            <div className="hidden md:block">With PaySnap</div>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 border border-emerald-100 shadow-sm relative overflow-hidden">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
-              <Shield className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">The PaySnap Solution</h3>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Agreed Locked Deal:</strong> Price cannot be arbitrarily discounted later.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Structured Multi-Phase:</strong> Flexible advance, milestone, and final delivery rules.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>10 Demo Previews:</strong> Customer verifies photo quality with watermarked samples.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>Total Transparency:</strong> Live photo count uploaded, unlocked upon final phase.</span>
-              </li>
-            </ul>
+          {/* Rows */}
+          <div className="divide-y divide-stone-200">
+            {comparisonRows.map((row, idx) => (
+              <div
+                key={idx}
+                className="grid grid-cols-1 md:grid-cols-2 group hover:bg-stone-50/80 transition-colors duration-150"
+              >
+                {/* Left Side: Problem on soft red tint */}
+                <div className="p-6 sm:p-7 bg-red-50/30 flex items-center justify-between md:border-r border-stone-200">
+                  <div className="flex items-center gap-3">
+                    <span className="w-2 h-2 rounded-full bg-red-400 shrink-0"></span>
+                    <span className="text-sm sm:text-base font-medium text-gray-600">
+                      {row.problem}
+                    </span>
+                  </div>
+                  <div className="md:hidden text-red-400 my-2">
+                    <ArrowDown className="w-4 h-4 mx-auto" />
+                  </div>
+                </div>
+
+                {/* Right Side: Fix on soft green tint */}
+                <div className="p-6 sm:p-7 bg-emerald-50/30 flex items-center justify-between">
+                  <div className="flex items-center gap-3 w-full">
+                    <span className="hidden md:flex text-teal-600 shrink-0 items-center justify-center">
+                      <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-gray-900">
+                      {row.fix}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
