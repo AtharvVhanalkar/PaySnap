@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Logo from '../components/Logo';
+import FluidHero from '../components/FluidHero';
 import { Sparkles, AlertTriangle, X, Shield, Check, Plus, Trash2, ArrowRight, ArrowDown } from 'lucide-react';
 
 export default function LandingPage() {
@@ -81,6 +82,7 @@ export default function LandingPage() {
 
       {/* Hero Section - Full Screen Height & Immersive */}
       <section className="relative min-h-[calc(100vh-73px)] flex items-center justify-center overflow-hidden bg-stone-950 text-white">
+        <FluidHero />
         <div className="absolute inset-0 opacity-30 mix-blend-overlay">
           <img
             src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1920"
