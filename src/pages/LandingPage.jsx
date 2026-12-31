@@ -19,16 +19,12 @@ export default function LandingPage() {
           />
         </div>
         <div className="relative max-w-5xl mx-auto px-4 py-20 sm:py-28 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs sm:text-sm font-medium mb-6 backdrop-blur-md">
-            <Sparkles className="w-4 h-4 text-teal-300" />
-            <span>Safe, Agreed & Transparent Wedding Deals in Pune</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight sm:leading-tight">
             Your wedding memories, protected. <br className="hidden sm:inline" />
             <span className="text-teal-700">Your payments, guaranteed.</span>
           </h1>
           <p className="mt-6 text-base sm:text-xl text-stone-200 max-w-2xl font-normal leading-relaxed">
-            Protecting wedding photographers from uncollected dues, while giving couples complete trust with agreed pricing, 3-phase milestones, and preview verification before final delivery.
+            Photographers get paid. Couples see their photos before the final handover.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
@@ -36,7 +32,7 @@ export default function LandingPage() {
               to="/dashboard"
               className="px-8 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-500 font-bold text-white shadow-lg shadow-stone-800/30 transition transform hover:-translate-y-0.5 text-center"
             >
-              Find a Photographer in Pune →
+              Find your nearBy Photographer.
             </Link>
           </div>
         </div>
