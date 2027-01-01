@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Logo from '../components/Logo';
@@ -6,8 +6,16 @@ import HeroFluidBackground from '../components/HeroFluidBackground';
 import ThreeCameraScene from '../components/ThreeCameraScene';
 import { Sparkles, AlertTriangle, X, Shield, Check, Plus, Trash2, ArrowRight, ArrowDown } from 'lucide-react';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function LandingPage() {
   const heroRef = useRef(null);
+  const comparisonRef = useRef(null);
+  const [comparisonVisible, setComparisonVisible] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const [numPhases, setNumPhases] = useState(3);
   const [customPhases, setCustomPhases] = useState([
     { title: 'Advance Booking', pct: '30%', desc: 'Locks calendar and guarantees dates.' },
@@ -103,6 +111,27 @@ export default function LandingPage() {
       fix: "See first: 10 watermarked previews and a live photo count."
     }
   ];
+
+  useEffect(() => {
+    const target = comparisonRef.current;
+    if (!target || comparisonVisible) return;
+
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setComparisonVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(target);
+
+    return () => observer.disconnect();
+  }, [comparisonVisible]);
 
   return (
     <div className="min-h-screen bg-[#fafaf9] text-gray-800 flex flex-col">
@@ -298,57 +327,75 @@ export default function LandingPage() {
       </section>
 
       {/* 3rd Section: Challenge in Wedding Photography Comparison Panel */}
-      <section className="py-20 px-4 max-w-5xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-            Fair to the camera. Fair to the couple.
-          </h2>
-          <p className="text-base sm:text-lg text-gray-600 mt-3 font-normal">
-            Memories captured. Money stuck. Verbal deals break.
-          </p>
-        </div>
-
-        {/* Comparison Panel */}
-        <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-          {/* Column Titles Header */}
-          <div className="grid grid-cols-1 md:grid-cols-2 bg-stone-50 border-b border-stone-200 text-xs font-bold uppercase tracking-wider text-gray-500 px-6 py-4">
-            <div className="hidden md:block">Without PaySnap</div>
-            <div className="hidden md:block">With PaySnap</div>
+      <section className="min-h-[100svh] flex flex-col justify-center pt-16 pb-12 sm:pb-16">
+        <div className="w-full max-w-[1264px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight">
+              Fair to the camera. Fair to the couple.
+            </h2>
+            <p className="text-base sm:text-xl text-gray-600 mt-4 font-normal">
+              Memories captured. Money stuck. Verbal deals break.
+            </p>
           </div>
 
-          {/* Rows */}
-          <div className="divide-y divide-stone-200">
-            {comparisonRows.map((row, idx) => (
-              <div
-                key={idx}
-                className="grid grid-cols-1 md:grid-cols-2 group hover:bg-stone-50/80 transition-colors duration-150"
-              >
-                {/* Left Side: Problem on soft red tint */}
-                <div className="p-6 sm:p-7 bg-red-50/30 flex items-center justify-between md:border-r border-stone-200">
-                  <div className="flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-red-400 shrink-0"></span>
-                    <span className="text-sm sm:text-base font-medium text-gray-600">
-                      {row.problem}
-                    </span>
-                  </div>
-                  <div className="md:hidden text-red-400 my-2">
-                    <ArrowDown className="w-4 h-4 mx-auto" />
-                  </div>
-                </div>
-
-                {/* Right Side: Fix on soft green tint */}
-                <div className="p-6 sm:p-7 bg-emerald-50/30 flex items-center justify-between">
-                  <div className="flex items-center gap-3 w-full">
-                    <span className="hidden md:flex text-teal-600 shrink-0 items-center justify-center">
-                      <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
-                    </span>
-                    <span className="text-sm sm:text-base font-bold text-gray-900">
-                      {row.fix}
-                    </span>
-                  </div>
-                </div>
+          {/* Comparison Panel */}
+          <div
+            ref={comparisonRef}
+            className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden"
+          >
+            {/* Column Titles Header */}
+            <div className="hidden md:grid md:grid-cols-2 bg-stone-50 border-b border-stone-200 text-xs font-bold uppercase tracking-wider">
+              <div className="px-6 sm:px-8 py-5 flex items-center gap-3 text-gray-500 md:border-r border-stone-200">
+                <span className="inline-block w-2.5 shrink-0" aria-hidden="true" />
+                <span>Without PaySnap</span>
               </div>
-            ))}
+              <div className="px-6 sm:px-8 py-5 flex items-center gap-3 text-teal-700">
+                <span className="inline-block w-4 shrink-0" aria-hidden="true" />
+                <span>With PaySnap</span>
+              </div>
+            </div>
+
+            {/* Rows */}
+            <div className="divide-y divide-stone-200">
+              {comparisonRows.map((row, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    transitionDelay: comparisonVisible ? `${idx * 110}ms` : '0ms',
+                  }}
+                  className={`grid grid-cols-1 md:grid-cols-2 group transition-[opacity,transform] duration-500 ease-out motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none ${
+                    comparisonVisible
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 translate-y-4'
+                  }`}
+                >
+                  {/* Left Side: Problem on soft red tint */}
+                  <div className="px-6 sm:px-8 py-7 sm:py-9 bg-red-50/75 group-hover:bg-teal-50/70 transition-colors duration-150 flex flex-col md:flex-row md:items-center md:border-r border-stone-200">
+                    <div className="flex items-center gap-3">
+                      <span className="w-2.5 h-2.5 rounded-full bg-red-400 shrink-0" />
+                      <span className="text-base sm:text-[17px] font-medium text-gray-700">
+                        {row.problem}
+                      </span>
+                    </div>
+                    <div className="md:hidden text-red-400 mt-3 -mb-3 flex justify-center">
+                      <ArrowDown className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  {/* Right Side: Fix on soft green tint */}
+                  <div className="px-6 sm:px-8 py-7 sm:py-9 bg-emerald-50/75 group-hover:bg-teal-50/70 transition-colors duration-150 flex items-center">
+                    <div className="flex items-center gap-3 w-full">
+                      <span className="hidden md:flex shrink-0 items-center justify-center">
+                        <ArrowRight className="w-4 h-4 text-teal-600/70 group-hover:text-teal-700 transition-colors" />
+                      </span>
+                      <span className="text-base sm:text-[17px] xl:whitespace-nowrap font-bold text-gray-900">
+                        {row.fix}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -364,7 +411,7 @@ export default function LandingPage() {
             <Link to="/pricing" className="hover:text-teal-600">Photographer Pricing</Link>
             <Link to="/support" className="hover:text-teal-600">Help & FAQs</Link>
           </div>
-          <p>© 2026 PaySnap. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} PaySnap. All rights reserved.</p>
         </div>
       </footer>
     </div>
