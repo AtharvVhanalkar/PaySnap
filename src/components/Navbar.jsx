@@ -64,8 +64,8 @@ export default function Navbar() {
       const navHeight = navRef.current?.offsetHeight || 64;
       const rect = hero.getBoundingClientRect();
       // Stay transparent while the dark hero sits behind the navbar;
-      // switch to blurred off-white once light sections reach under it.
-      setIsLightSurface(rect.bottom <= navHeight);
+      // switch to blurred off-white as soon as light sections meet the navbar edge.
+      setIsLightSurface(rect.bottom <= navHeight + 2);
     };
 
     const raf = requestAnimationFrame(updateSurfaceTheme);
@@ -193,7 +193,7 @@ export default function Navbar() {
     : 'focus-visible:outline-white';
 
   const navSurfaceClass = isLightSurface
-    ? 'bg-[#fafaf9]/85 backdrop-blur-md'
+    ? 'bg-[#fafaf9]/90 backdrop-blur-md'
     : 'bg-transparent';
 
   const dropdownSurfaceClass = isLightSurface

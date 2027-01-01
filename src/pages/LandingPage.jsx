@@ -47,9 +47,9 @@ export default function LandingPage() {
   };
 
   const updatePhase = (index, field, val) => {
-    const updated = [...customPhases];
-    updated[index][field] = val;
-    setCustomPhases(updated);
+    setCustomPhases((prev) =>
+      prev.map((phase, i) => (i === index ? { ...phase, [field]: val } : phase))
+    );
   };
 
   const removePhase = (index) => {
@@ -57,6 +57,32 @@ export default function LandingPage() {
     const updated = customPhases.filter((_, i) => i !== index);
     setCustomPhases(updated);
     setNumPhases(updated.length);
+  };
+
+  const parsePct = (val) => {
+    const num = parseFloat(String(val).replace(/[^0-9.]/g, ''));
+    return Number.isFinite(num) && num >= 0 ? num : 0;
+  };
+
+  const phasePcts = customPhases.map((p) => parsePct(p.pct));
+  const totalPct =
+    Math.round(phasePcts.reduce((sum, n) => sum + n, 0) * 100) / 100;
+  const isTotalValid = Math.abs(totalPct - 100) < 0.01;
+
+  const segmentColors = [
+    'bg-teal-700',
+    'bg-teal-500',
+    'bg-teal-400',
+    'bg-teal-800',
+    'bg-teal-600',
+    'bg-emerald-500',
+  ];
+
+  const getGridColsClass = (count) => {
+    if (count <= 2) return 'grid-cols-1 sm:grid-cols-2';
+    if (count === 3) return 'grid-cols-1 md:grid-cols-3';
+    if (count === 4) return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+    return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
   };
 
   const comparisonRows = [
@@ -119,29 +145,29 @@ export default function LandingPage() {
       </section>
 
       {/* 2nd Section: Multi-Phase Workflow Explainer */}
-      <section className="bg-white py-20 border-y border-stone-200">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-10">
+      <section className="bg-white min-h-[100svh] flex flex-col justify-center pt-16 pb-12 sm:pb-16 border-b border-stone-200">
+        <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
+          <div className="text-center max-w-3xl mx-auto">
             <span className="px-3 py-1 rounded-full bg-stone-100 text-teal-700 text-xs font-bold uppercase tracking-wider">
               Protected Workflow
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-gray-900 mt-3">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mt-4 tracking-tight leading-tight">
               How the Multi-Phase Workflow Works
             </h2>
-            <p className="text-gray-600 text-sm sm:text-base mt-2">
+            <p className="text-gray-600 text-base sm:text-lg mt-3">
               Fair and balanced for both sides — customize your milestones and payment rules.
             </p>
           </div>
 
-          {/* Phase Selector & Customizer Option */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-            <span className="text-sm font-semibold text-gray-700">Select Number of Phases:</span>
-            <div className="inline-flex rounded-xl bg-stone-100 p-1.5 border border-stone-200">
+          {/* Phase Selector & Add Custom Phase Row */}
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8 mb-8">
+            <div className="inline-flex items-center rounded-xl bg-stone-100 p-1 border border-stone-200">
               {[3, 4, 5].map((num) => (
                 <button
                   key={num}
+                  type="button"
                   onClick={() => handleNumPhasesChange(num)}
-                  className={`px-4 py-2 rounded-lg text-sm font-bold transition ${
+                  className={`px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer ${
                     numPhases === num && customPhases.length === num
                       ? 'bg-teal-600 text-white shadow-sm'
                       : 'text-gray-600 hover:text-gray-900'
@@ -152,57 +178,119 @@ export default function LandingPage() {
               ))}
             </div>
             <button
+              type="button"
               onClick={addCustomPhase}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 text-white text-sm font-bold hover:bg-stone-800 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-900 text-white text-sm font-bold hover:bg-stone-800 transition cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add Custom Phase
             </button>
           </div>
 
+          {/* Live Allocation Progress Bar */}
+          <div className="mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                Payment Split
+              </span>
+              <div className="flex items-center gap-2 text-xs font-bold">
+                <span
+                  className={`tabular-nums ${
+                    isTotalValid ? 'text-teal-700' : 'text-amber-700'
+                  }`}
+                >
+                  Total: {totalPct}%
+                </span>
+                {!isTotalValid && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    <AlertTriangle className="w-3.5 h-3.5" />
+                    {totalPct < 100
+                      ? `${Math.round((100 - totalPct) * 100) / 100}% remaining`
+                      : `${Math.round((totalPct - 100) * 100) / 100}% over 100%`}
+                  </span>
+                )}
+              </div>
+            </div>
+            <div
+              className="h-2.5 w-full rounded-full bg-stone-200 overflow-hidden flex"
+              role="img"
+              aria-label={`Phase payment split totaling ${totalPct}%`}
+            >
+              {customPhases.map((phase, idx) => {
+                const pct = phasePcts[idx];
+                const widthPct =
+                  totalPct > 100 ? (pct / totalPct) * 100 : pct;
+                if (widthPct <= 0) return null;
+                return (
+                  <div
+                    key={idx}
+                    style={{ width: `${widthPct}%` }}
+                    title={`Phase ${idx + 1}: ${phase.title} (${pct}%)`}
+                    className={`h-full transition-all duration-300 ${
+                      segmentColors[idx % segmentColors.length]
+                    } ${idx > 0 ? 'border-l border-white/70' : ''}`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+
           {/* Dynamic Grid of Phases */}
-          <div className={`grid sm:grid-cols-${Math.min(customPhases.length, 3)} md:grid-cols-${Math.min(customPhases.length, 3)} gap-8`}>
+          <div className={`grid ${getGridColsClass(customPhases.length)} gap-5`}>
             {customPhases.map((phase, idx) => (
-              <div key={idx} className="p-8 rounded-3xl bg-[#fafaf9] border border-stone-200 relative flex flex-col justify-between shadow-md">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-sm font-bold text-teal-600 uppercase tracking-wide">
-                      Phase {idx + 1} · {phase.pct}
-                    </span>
-                    {customPhases.length > 2 && (
-                      <button
-                        onClick={() => removePhase(idx)}
-                        className="text-gray-400 hover:text-red-600 transition"
-                        title="Remove phase"
-                      >
-                        <Trash2 className="w-5 h-5" />
-                      </button>
-                    )}
-                  </div>
+              <div
+                key={idx}
+                className="p-6 rounded-2xl bg-[#fafaf9] border border-stone-200 flex flex-col"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-teal-600 uppercase tracking-wider">
+                    Phase {idx + 1}
+                  </span>
+                  {customPhases.length > 2 && (
+                    <button
+                      type="button"
+                      onClick={() => removePhase(idx)}
+                      className="text-gray-400 hover:text-red-600 transition cursor-pointer"
+                      title="Remove phase"
+                      aria-label={`Remove Phase ${idx + 1}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-baseline gap-0.5 mt-2 mb-3">
                   <input
                     type="text"
-                    value={phase.title}
-                    onChange={(e) => updatePhase(idx, 'title', e.target.value)}
-                    className="w-full font-bold text-2xl text-gray-900 bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none mb-3 pb-1"
-                    placeholder="Phase Title"
+                    inputMode="decimal"
+                    aria-label={`Phase ${idx + 1} percentage`}
+                    value={String(phase.pct).replace(/%/g, '').trim()}
+                    onChange={(e) => {
+                      const cleaned = e.target.value.replace(/[^0-9.]/g, '');
+                      updatePhase(idx, 'pct', cleaned ? `${cleaned}%` : '');
+                    }}
+                    className="w-20 text-4xl font-extrabold tracking-tight text-teal-700 bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none tabular-nums"
+                    placeholder="0"
                   />
-                  <input
-                    type="text"
-                    value={phase.pct}
-                    onChange={(e) => updatePhase(idx, 'pct', e.target.value)}
-                    className="w-24 text-sm font-semibold text-teal-700 bg-white border border-stone-200 rounded-lg px-3 py-2 mb-4 focus:outline-none focus:border-teal-600"
-                    placeholder="30%"
-                  />
-                  <textarea
-                    value={phase.desc}
-                    onChange={(e) => updatePhase(idx, 'desc', e.target.value)}
-                    className="w-full text-base text-gray-600 bg-transparent border border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none rounded-lg p-2 resize-none leading-relaxed"
-                    rows="4"
-                    placeholder="Phase rules and details..."
-                  />
+                  <span className="text-2xl font-bold text-teal-600 select-none">
+                    %
+                  </span>
                 </div>
-                <div className="mt-6 pt-5 border-t border-stone-200 text-xs text-stone-500 font-medium uppercase tracking-wider">
-                  Customizable Rule & Milestone
-                </div>
+
+                <input
+                  type="text"
+                  value={phase.title}
+                  onChange={(e) => updatePhase(idx, 'title', e.target.value)}
+                  className="w-full font-bold text-xl text-gray-900 bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none mb-2 pb-0.5"
+                  placeholder="Phase Title"
+                />
+
+                <textarea
+                  value={phase.desc}
+                  onChange={(e) => updatePhase(idx, 'desc', e.target.value)}
+                  className="w-full text-sm text-gray-600 bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none resize-none leading-relaxed"
+                  rows={2}
+                  placeholder="Phase rules and details..."
+                />
               </div>
             ))}
           </div>
