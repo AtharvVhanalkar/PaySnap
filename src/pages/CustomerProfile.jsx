@@ -16,6 +16,7 @@ export default function CustomerProfile() {
     isPhaseOverdue,
     hasOverduePhase,
     getOverduePhasesForBooking,
+    updateCustomerProfile,
     formatINR,
   } = useApp();
 
@@ -42,8 +43,9 @@ export default function CustomerProfile() {
   });
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
+    await updateCustomerProfile(customerId, formData);
     setIsEditing(false);
     setSavedSuccess(true);
     setTimeout(() => setSavedSuccess(false), 3000);

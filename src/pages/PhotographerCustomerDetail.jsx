@@ -40,6 +40,7 @@ export default function PhotographerCustomerDetail() {
     approveBooking,
     isPhaseOverdue,
     hasOverduePhase,
+    incrementPhotosUploaded,
     formatINR,
   } = useApp();
 
@@ -288,6 +289,7 @@ export default function PhotographerCustomerDetail() {
 
   const handleMockUpload = () => {
     setPhotoCount((prev) => prev + 150);
+    incrementPhotosUploaded(booking.id, 150);
     setUploadToast(true);
     setTimeout(() => setUploadToast(false), 3000);
   };
