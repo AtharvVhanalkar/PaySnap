@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Logo from '../components/Logo';
-import FluidHero from '../components/FluidHero';
+import HeroFluidBackground from '../components/HeroFluidBackground';
 import ThreeCameraScene from '../components/ThreeCameraScene';
 import { Sparkles, AlertTriangle, X, Shield, Check, Plus, Trash2, ArrowRight, ArrowDown } from 'lucide-react';
 
 export default function LandingPage() {
+  const heroRef = useRef(null);
   const [numPhases, setNumPhases] = useState(3);
   const [customPhases, setCustomPhases] = useState([
     { title: 'Advance Booking', pct: '30%', desc: 'Locks calendar and guarantees dates.' },
@@ -82,18 +83,22 @@ export default function LandingPage() {
       <Navbar />
 
       {/* Hero Section - Full Screen Height & Immersive */}
-      <section className="relative min-h-[calc(100vh-73px)] flex items-center justify-center overflow-hidden bg-stone-950 text-white">
-        <FluidHero />
-        <div className="absolute inset-0 opacity-30 mix-blend-overlay">
+      <section
+        ref={heroRef}
+        data-nav-theme="dark"
+        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0B0A09] text-white"
+      >
+        <HeroFluidBackground containerRef={heroRef} />
+        <div className="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none">
           <img
             src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1920"
             alt="Indian Wedding Celebration"
             className="w-full h-full object-cover scale-105 animate-pulse duration-[10000ms]"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0A09]/70 via-[#0B0A09]/25 to-transparent pointer-events-none"></div>
 
-        <div className="relative max-w-5xl mx-auto px-4 py-24 sm:py-32 text-center flex flex-col items-center z-10">
+        <div className="relative max-w-5xl mx-auto px-4 pt-32 pb-24 sm:pt-36 sm:pb-28 text-center flex flex-col items-center z-10">
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight max-w-4xl leading-[1.1] sm:leading-[1.1]">
             Your wedding memories, protected. <br className="hidden sm:inline" />
             <span className="text-teal-400">Your payments, guaranteed.</span>
@@ -155,12 +160,12 @@ export default function LandingPage() {
           </div>
 
           {/* Dynamic Grid of Phases */}
-          <div className={`grid sm:grid-cols-${Math.min(customPhases.length, 3)} md:grid-cols-${Math.min(customPhases.length, 3)} gap-6`}>
+          <div className={`grid sm:grid-cols-${Math.min(customPhases.length, 3)} md:grid-cols-${Math.min(customPhases.length, 3)} gap-8`}>
             {customPhases.map((phase, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-[#fafaf9] border border-stone-200 relative flex flex-col justify-between shadow-xs">
+              <div key={idx} className="p-8 rounded-3xl bg-[#fafaf9] border border-stone-200 relative flex flex-col justify-between shadow-md">
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-teal-600 uppercase tracking-wide">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-sm font-bold text-teal-600 uppercase tracking-wide">
                       Phase {idx + 1} · {phase.pct}
                     </span>
                     {customPhases.length > 2 && (
@@ -169,7 +174,7 @@ export default function LandingPage() {
                         className="text-gray-400 hover:text-red-600 transition"
                         title="Remove phase"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-5 h-5" />
                       </button>
                     )}
                   </div>
@@ -177,25 +182,25 @@ export default function LandingPage() {
                     type="text"
                     value={phase.title}
                     onChange={(e) => updatePhase(idx, 'title', e.target.value)}
-                    className="w-full font-bold text-lg text-gray-900 bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none mb-2 pb-0.5"
+                    className="w-full font-bold text-2xl text-gray-900 bg-transparent border-b border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none mb-3 pb-1"
                     placeholder="Phase Title"
                   />
                   <input
                     type="text"
                     value={phase.pct}
                     onChange={(e) => updatePhase(idx, 'pct', e.target.value)}
-                    className="w-20 text-xs font-semibold text-teal-700 bg-white border border-stone-200 rounded px-2 py-1 mb-3 focus:outline-none focus:border-teal-600"
+                    className="w-24 text-sm font-semibold text-teal-700 bg-white border border-stone-200 rounded-lg px-3 py-2 mb-4 focus:outline-none focus:border-teal-600"
                     placeholder="30%"
                   />
                   <textarea
                     value={phase.desc}
                     onChange={(e) => updatePhase(idx, 'desc', e.target.value)}
-                    className="w-full text-sm text-gray-600 bg-transparent border border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none rounded p-1 resize-none"
-                    rows="3"
+                    className="w-full text-base text-gray-600 bg-transparent border border-transparent hover:border-stone-300 focus:border-teal-600 focus:outline-none rounded-lg p-2 resize-none leading-relaxed"
+                    rows="4"
                     placeholder="Phase rules and details..."
                   />
                 </div>
-                <div className="mt-4 pt-3 border-t border-stone-200 text-[11px] text-stone-500 font-medium">
+                <div className="mt-6 pt-5 border-t border-stone-200 text-xs text-stone-500 font-medium uppercase tracking-wider">
                   Customizable Rule & Milestone
                 </div>
               </div>
